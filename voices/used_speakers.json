@@ -171,21 +171,6 @@
       "status": "prepared"
     },
     {
-      "library_name": "Piedmont",
-      "source": "unmute-donations",
-      "speaker_id": "unmute:44ca3f35cc56",
-      "upstream_id": "unmute:44ca3f35cc56",
-      "source_url": "",
-      "content_sha256": "df3cfc69a18416440ab3af7d13e8d27289d7c43fc8ac08571ea0a888550a7b13",
-      "url_fingerprints": [
-        "urlsha256:3866b956046dee18b4b4298403fd04fc5ad6f01d31fdfb9de44f462614405468",
-        "urlsha256:f25aa6fd09249f9a26537b760ae5d926e0a1a70da88f36bcc417ec28416647b1"
-      ],
-      "consent_tier": "a",
-      "license": "CC0 1.0",
-      "status": "prepared"
-    },
-    {
       "library_name": "Fen",
       "source": "unmute-donations",
       "speaker_id": "unmute:d05069fe3b00",
@@ -216,21 +201,6 @@
       "status": "prepared"
     },
     {
-      "library_name": "Linden",
-      "source": "unmute-donations",
-      "speaker_id": "unmute:3625f463173a",
-      "upstream_id": "unmute:3625f463173a",
-      "source_url": "",
-      "content_sha256": "03ab81442a5adba054892fb4b07ec4e625ef78de5dfde28ac77714a06ac85aa7",
-      "url_fingerprints": [
-        "urlsha256:30d03359631e464a0f75b30cf913db9996615b437bb14aba7e909b532d7189be",
-        "urlsha256:f29ebb7f0db7e1573d3eaa5ec85ad30bd51d24ac65e2cd90c1601fc776984e9a"
-      ],
-      "consent_tier": "a",
-      "license": "CC0 1.0",
-      "status": "prepared"
-    },
-    {
       "library_name": "Cedar",
       "source": "unmute-donations",
       "speaker_id": "unmute:9a66",
@@ -255,6 +225,36 @@
       "url_fingerprints": [
         "urlsha256:622bbabe515ae30f178fb03e317faef166b23b16a875a90a7bf7b7c669b3fb91",
         "urlsha256:a2c1695a47f052644022ff8d69255615388b4848eeef770ebbedb0b7e0a45e72"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Solstice",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:c2eb7783b731",
+      "upstream_id": "unmute:c2eb7783b731",
+      "source_url": "",
+      "content_sha256": "340c999523fde9f0d9af7498de92d414034addaef654f371b816f7aa41f598b0",
+      "url_fingerprints": [
+        "urlsha256:280cafc5808d88d8a202b3934d9043c30eac282138cd4103bf06970db5d8056f",
+        "urlsha256:8af43be392a0e703e30ad4bb7da18105eb679f441a84fb3aa6293688fd85a5d0"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Beacon",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:84ceef5b0773",
+      "upstream_id": "unmute:84ceef5b0773",
+      "source_url": "",
+      "content_sha256": "3ab096263414515c092d3f88d43020e46ff76d66520c5970d3c3986e4e365793",
+      "url_fingerprints": [
+        "urlsha256:4e1f590abc0890bf9459ed1ed6e737a0fb3a478c9c417cc620babbbab51dd66c",
+        "urlsha256:79490314a08f113470415ccf36a75759f12408a010af9c9ee5f14eb2ef273189"
       ],
       "consent_tier": "a",
       "license": "CC0 1.0",

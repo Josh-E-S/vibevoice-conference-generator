@@ -60,12 +60,12 @@ VOICE_INFO = {
     # CC0 or per-voice license; donors agreed to public TTS use.
     "Harbor": {"gender": "F", "tags": ["Bright", "Brisk"], "color": "#3D6B8C"},
     "Yukon": {"gender": "M", "tags": ["Bright"], "color": "#C47B5A"},
-    "Piedmont": {"gender": "M", "tags": ["Bright", "Brisk"], "color": "#5B7F4E"},
-    "Fen": {"gender": "M", "tags": ["Bright", "Older"], "color": "#8B5E7A"},
-    "Prairie": {"gender": "F", "tags": ["Bright", "Brisk", "Youthful"], "color": "#4A8B8C"},
-    "Linden": {"gender": "M", "tags": ["Bright", "Brisk", "Older"], "color": "#B86A3D"},
-    "Cedar": {"gender": "F", "tags": ["Bright"], "color": "#6A6FA8"},
-    "Quill": {"gender": "M", "tags": ["Clear"], "color": "#9A7A3C"},
+    "Fen": {"gender": "M", "tags": ["Bright", "Older"], "color": "#5B7F4E"},
+    "Prairie": {"gender": "F", "tags": ["Bright", "Brisk", "Youthful"], "color": "#8B5E7A"},
+    "Cedar": {"gender": "F", "tags": ["Bright"], "color": "#4A8B8C"},
+    "Quill": {"gender": "M", "tags": ["Clear"], "color": "#B86A3D"},
+    "Solstice": {"gender": "M", "tags": ["Bright", "Older"], "color": "#6A6FA8"},
+    "Beacon": {"gender": "F", "tags": ["Bright", "Brisk"], "color": "#9A7A3C"},
 }
 VOICE_GENDERS = {name: info["gender"] for name, info in VOICE_INFO.items()}
 AVAILABLE_VOICES = list(VOICE_GENDERS.keys())

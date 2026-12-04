@@ -131,12 +131,12 @@ VibeVoice is Microsoft's open-source long-form, multi-speaker TTS model. It uses
 | Starchild | F | Airy, Dreamy | Original preset |
 | Harbor | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
 | Yukon | M | Bright | Kyutai Unmute Voice Donation (CC0) |
-| Piedmont | M | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
 | Fen | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
 | Prairie | F | Bright, Youthful, Brisk | Kyutai Unmute Voice Donation (CC0) |
-| Linden | M | Bright, Brisk, Older | Kyutai Unmute Voice Donation (CC0) |
 | Cedar | F | Bright | Kyutai Unmute Voice Donation (CC0) |
 | Quill | M | Clear | Kyutai Unmute Voice Donation (CC0) |
+| Solstice | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
+| Beacon | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
 
 Preview clips live in `public/voices/` (Git LFS). Existing presets still use 60-second reference WAVs under the gitignored `backend_modal/voices/`. New consented Unmute presets use short 8–10 s 24 kHz mono references in tracked `voices/references/` (also Git LFS); copy those WAVs into `backend_modal/voices/` before a Modal deploy so `modal_runner.py`'s `add_local_dir` picks them up. Attribution and consent notes for the new voices are in `voices/VOICES.md`.
 

@@ -655,6 +655,47 @@ def filter_available(
     return available
 
 
+def _ensure_quality_scores(traits: dict, src: Path, *, use_dnsmos: bool) -> bool:
+    """Fill DNSMOS / bandwidth / LUFS on a cached row. True if the cache entry changed."""
+    from voice_analyze import (
+        detect_dnsmos,
+        effective_bandwidth_hz,
+        measure_source_lufs,
+        PUMP_BAK_MIN,
+        read_wav_mono_16,
+    )
+    from voice_loudness import would_pump
+
+    need_bw = "bandwidth_hz" not in traits
+    need_lufs = "source_lufs" not in traits
+    need_mos = use_dnsmos and "dnsmos" not in traits
+    if not (need_bw or need_lufs or need_mos):
+        if "would_pump" not in traits and traits.get("source_lufs") is not None:
+            bak = (traits.get("dnsmos") or {}).get("bak_mos")
+            snr = (traits.get("quality") or {}).get("snr_db")
+            traits["would_pump"] = bool(
+                would_pump(float(traits["source_lufs"]), bak_mos=bak, snr_db=snr, bak_min=PUMP_BAK_MIN)
+            )
+            return True
+        return False
+    sr, samples = read_wav_mono_16(src)
+    if need_bw:
+        traits["bandwidth_hz"] = round(effective_bandwidth_hz(samples, sr), 1)
+    if need_lufs:
+        lufs = measure_source_lufs(samples, sr)
+        if lufs is not None:
+            traits["source_lufs"] = lufs
+    if need_mos:
+        traits["dnsmos"] = detect_dnsmos(src, samples, sr)
+    if traits.get("source_lufs") is not None:
+        bak = (traits.get("dnsmos") or {}).get("bak_mos")
+        snr = (traits.get("quality") or {}).get("snr_db")
+        traits["would_pump"] = bool(
+            would_pump(float(traits["source_lufs"]), bak_mos=bak, snr_db=snr, bak_min=PUMP_BAK_MIN)
+        )
+    return True
+
+
 def attach_analysis(
     rows: list[dict],
     cache_path: Path,
@@ -664,28 +705,43 @@ def attach_analysis(
     lang_detector=None,
     use_whisper: bool = True,
     use_accent: bool = True,
+    use_dnsmos: bool = True,
 ) -> tuple[list[dict], dict]:
     """Fill language/traits from cache or analyzer; drop non-English / low quality."""
-    from voice_analyze import analyze_clip, is_usable, load_cache, save_cache
+    from voice_analyze import (
+        analyze_clip,
+        is_english,
+        is_usable,
+        load_cache,
+        quality_gate_reasons,
+        save_cache,
+    )
 
     cache = load_cache(cache_path)
     clips = cache.setdefault("clips", {})
     kept = []
-    stats = {"analyzed": 0, "cached": 0, "english": 0, "non_english": 0, "low_quality": 0, "total": len(rows)}
+    stats = {
+        "analyzed": 0, "cached": 0, "english": 0, "non_english": 0,
+        "low_quality": 0, "quality_gate": 0, "total": len(rows),
+    }
     for row in rows:
-        raw_id = row["raw_id"]
-        cache_key = f"{row['source']}:{raw_id}:{row.get('variant') or 'default'}"
+        cache_key = f"{row['source']}:{row['raw_id']}:{row.get('variant') or 'default'}"
         cached = clips.get(cache_key)
         src = Path(row["path"])
         if cached and cached.get("source_mtime") == int(src.stat().st_mtime):
             traits = cached
-            stats["cached"] += 1
+            if _ensure_quality_scores(traits, src, use_dnsmos=use_dnsmos):
+                clips[cache_key] = traits
+                stats["analyzed"] += 1
+            else:
+                stats["cached"] += 1
         else:
             traits = analyze_clip(
                 src,
                 lang_detector=lang_detector,
                 use_whisper=use_whisper and lang_detector is None,
                 use_accent=use_accent,
+                use_dnsmos=use_dnsmos,
             )
             traits["source_mtime"] = int(src.stat().st_mtime)
             clips[cache_key] = traits
@@ -701,25 +757,23 @@ def attach_analysis(
             "pace": traits.get("pace") or row.get("pace") or "unspecified",
             "energy": traits.get("energy") or row.get("energy") or "unspecified",
             "quality": traits.get("quality"),
+            "dnsmos": traits.get("dnsmos"),
+            "bandwidth_hz": traits.get("bandwidth_hz"),
+            "source_lufs": traits.get("source_lufs"),
+            "would_pump": traits.get("would_pump"),
         })
-        if not (traits.get("quality") or {}).get("ok", True):
+        english_ok = (not english_only) or is_english(traits, min_conf)
+        gate = quality_gate_reasons(traits, require_dnsmos=use_dnsmos)
+        if not english_ok:
+            stats["non_english"] += 1
+            continue
+        if gate:
             stats["low_quality"] += 1
+            stats["quality_gate"] += 1
             continue
         if english_only:
-            if is_usable(traits, min_conf=min_conf, english_only=True):
-                stats["english"] += 1
-                kept.append(row)
-            else:
-                lang = (traits.get("language") or "und").lower()
-                if lang not in {"en", "english"}:
-                    stats["non_english"] += 1
-                else:
-                    stats["non_english"] += 1  # low confidence counts as not kept
-        else:
-            if is_usable(traits, min_conf=0.0, english_only=False):
-                kept.append(row)
-            else:
-                stats["low_quality"] += 1
+            stats["english"] += 1
+        kept.append(row)
     save_cache(cache_path, cache)
     return kept, stats
 
@@ -735,10 +789,11 @@ def prepare_reference_and_preview(
     min_seconds: float = MIN_SECONDS,
     max_seconds: float = MAX_SECONDS,
 ) -> dict:
-    """Resample to 24 kHz mono s16, trim leading/trailing silence, cap at max_seconds.
+    """Resample to 24 kHz mono s16, trim leading/trailing silence, cap at max_seconds,
+    then two-pass ffmpeg loudnorm to -20 LUFS / -2.0 dBTP.
 
     Short consented clips (Unmute donations are ~10 s) are kept as-is; they are
-    not padded to 60 s.
+    not padded to 60 s. Previews are encoded after normalization.
     """
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg is required to prepare voice files")
@@ -775,7 +830,17 @@ def prepare_reference_and_preview(
         tmp.unlink(missing_ok=True)
         label = dest_wav.stem or "clip"
         raise ValueError(f"{label} is only {dur:.2f}s after trim (min {min_seconds}s)")
-    tmp.replace(dest_wav)
+    # Normalize the trimmed PCM, then encode the preview from the normalized WAV
+    # so AAC does not introduce clipping on an already-hot file.
+    from voice_loudness import (
+        SPEC_TRUE_PEAK_DBTP,
+        loudnorm_two_pass,
+        measure_loudness,
+    )
+    try:
+        loud = loudnorm_two_pass(tmp, dest_wav, sample_rate=TARGET_SR)
+    finally:
+        tmp.unlink(missing_ok=True)
     run_ffmpeg([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-i", str(dest_wav),
@@ -783,7 +848,87 @@ def prepare_reference_and_preview(
         "-c:a", "aac", "-b:a", PREVIEW_BITRATE,
         str(dest_m4a),
     ])
-    return {"duration": wav_duration_seconds(dest_wav), "wav": dest_wav, "preview": dest_m4a}
+    preview = measure_loudness(dest_m4a)
+    if preview.get("true_peak_dbtp") is not None and preview["true_peak_dbtp"] > SPEC_TRUE_PEAK_DBTP:
+        pad = (preview["true_peak_dbtp"] - SPEC_TRUE_PEAK_DBTP) + 0.3
+        run_ffmpeg([
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(dest_wav),
+            "-ac", "1", "-ar", str(TARGET_SR),
+            "-af", f"volume=-{pad:.2f}dB",
+            "-c:a", "aac", "-b:a", PREVIEW_BITRATE,
+            str(dest_m4a),
+        ])
+        preview = measure_loudness(dest_m4a)
+    return {
+        "duration": wav_duration_seconds(dest_wav),
+        "wav": dest_wav,
+        "preview": dest_m4a,
+        "loudness": loud,
+        "preview_loudness": preview,
+    }
+
+
+def pick_diverse_preferring(
+    candidates: list[dict],
+    count: int,
+    preferred_ids: list[str] | None = None,
+) -> list[dict]:
+    """Keep preferred speaker_ids that still pass, then fill with pick_diverse."""
+    preferred_ids = list(preferred_ids or [])
+    by_id = {c["speaker_id"]: c for c in candidates}
+    selected = [by_id[i] for i in preferred_ids if i in by_id]
+    selected_ids = {s["speaker_id"] for s in selected}
+    remaining = [c for c in candidates if c["speaker_id"] not in selected_ids]
+    need = max(0, count - len(selected))
+    if need:
+        anchors = [s.get("features") or {} for s in selected]
+        selected.extend(pick_diverse(remaining, need, existing_features=anchors))
+    return selected
+
+
+def drop_library_names(names: set[str], used: dict) -> dict:
+    """Remove catalog entries and audio for the given library names. Does not push."""
+    names = {str(n) for n in names}
+    used["speakers"] = [s for s in used.get("speakers", []) if s.get("library_name") not in names]
+    save_json(USED_PATH, used)
+    for name in names:
+        for path in (REF_DIR / f"{name}.wav", PREVIEW_DIR / f"{name}.m4a", MODAL_VOICES / f"{name}.wav"):
+            path.unlink(missing_ok=True)
+    if ATTRIB_PATH.exists():
+        lines = []
+        for line in ATTRIB_PATH.read_text(encoding="utf-8").splitlines(keepends=True):
+            if line.startswith("| ") and not line.startswith("| Library") and not line.startswith("| ---"):
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if cells and cells[0] in names:
+                    continue
+            lines.append(line)
+        ATTRIB_PATH.write_text("".join(lines), encoding="utf-8")
+    if APP_PY.exists() and names:
+        text_app = APP_PY.read_text(encoding="utf-8")
+        start = text_app.find("VOICE_INFO = {")
+        end = text_app.find("\nVOICE_GENDERS", start)
+        if start >= 0 and end >= 0:
+            block = text_app[start:end]
+            close = block.rfind("}")
+            body = block[:close]
+            kept_lines = []
+            skip = False
+            for line in body.splitlines():
+                m = re.match(r'\s*"([^"]+)":\s*\{', line)
+                if m and m.group(1) in names:
+                    skip = True
+                if skip:
+                    if line.rstrip().endswith("},") or line.rstrip().endswith("}"):
+                        skip = False
+                    continue
+                kept_lines.append(line)
+            new_body = "\n".join(kept_lines).rstrip()
+            if not new_body.endswith(","):
+                new_body += ","
+            APP_PY.write_text(text_app[:start] + new_body + "\n}" + text_app[end:], encoding="utf-8")
+    return used
+
 
 
 def append_voices_md(path: Path, rows: list[dict]) -> None:
@@ -951,6 +1096,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--lang-min-conf", type=float, default=LANG_MIN_CONF)
     p.add_argument("--no-whisper", action="store_true", help="Skip faster-whisper (use cached or injected language only)")
     p.add_argument("--no-accent", action="store_true", help="Skip optional SpeechBrain accent-id")
+    p.add_argument("--no-dnsmos", action="store_true", help="Skip Microsoft DNSMOS P.835 (tests / offline)")
+    p.add_argument(
+        "--prefer-ids",
+        default="",
+        help="Comma-separated speaker_ids to keep if they still pass the quality gate",
+    )
+    p.add_argument(
+        "--drop-names",
+        default="",
+        help="Comma-separated library names to remove before applying a replacement batch",
+    )
     p.add_argument("--analysis-cache", type=Path, default=CACHE_PATH)
     return p.parse_args(argv)
 
@@ -984,11 +1140,24 @@ def main(argv: list[str] | None = None) -> int:
     used = load_json(USED_PATH, {"version": 1, "speakers": []})
     deny = load_json(DENY_PATH, {"version": 1, "ids": []})
     denied = denylist_ids(deny)
+    prefer_ids = [x.strip() for x in (args.prefer_ids or "").split(",") if x.strip()]
+    drop_name_set = {x.strip() for x in (args.drop_names or "").split(",") if x.strip()}
+    # When replacing or re-normalizing a batch, those ids must stay in the
+    # candidate pool even though they are already in used_speakers.json.
+    used_for_filter = used
+    if prefer_ids or drop_name_set:
+        used_for_filter = {
+            "speakers": [
+                s for s in used.get("speakers", [])
+                if s.get("library_name") not in drop_name_set
+                and s.get("speaker_id") not in set(prefer_ids)
+            ]
+        }
 
     if source == "voice-library":
         rows = list_voice_library(args.library_root)
         # Library voices are pre-vetted; still honor our used/denylist and duration.
-        available = filter_available(rows, used, denied, args.min_seconds)
+        available = filter_available(rows, used_for_filter, denied, args.min_seconds)
         stats = {"english": len(available), "total": len(rows), "from": "voice-library"}
     elif source == "unmute-donations":
         if not args.cache_dir:
@@ -999,7 +1168,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 2
         rows = list_unmute_from_cache(args.cache_dir)
-        available = filter_available(rows, used, denied, args.min_seconds)
+        available = filter_available(rows, used_for_filter, denied, args.min_seconds)
         available, stats = attach_analysis(
             available,
             args.analysis_cache,
@@ -1007,6 +1176,7 @@ def main(argv: list[str] | None = None) -> int:
             min_conf=args.lang_min_conf,
             use_whisper=not args.no_whisper,
             use_accent=not args.no_accent,
+            use_dnsmos=not args.no_dnsmos,
         )
     else:
         print(
@@ -1016,22 +1186,37 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    picks = pick_diverse(available, args.count)
+    preferred = prefer_ids
+    picks = pick_diverse_preferring(available, args.count, preferred)
     print(
         f"source={source} candidates={stats.get('total', len(rows))} "
         f"english={stats.get('english', len(available))} "
         f"available={len(available)} picked={len(picks)}"
         + (f" non_english={stats['non_english']}" if "non_english" in stats else "")
         + (f" low_quality={stats['low_quality']}" if "low_quality" in stats else "")
+        + (f" quality_gate={stats['quality_gate']}" if "quality_gate" in stats else "")
     )
+    keep_names = {
+        s["speaker_id"]: s["library_name"]
+        for s in used.get("speakers", [])
+        if s.get("speaker_id") and s.get("library_name")
+    }
+    drop = {x.strip() for x in (args.drop_names or "").split(",") if x.strip()}
+    if drop:
+        used = drop_library_names(drop, used)
+        print(f"dropped library names: {', '.join(sorted(drop))}")
     taken = used_library_names(used)
     preview_names = []
     for row in picks:
+        if not row.get("required_name") and row.get("speaker_id") in keep_names:
+            row["required_name"] = keep_names[row["speaker_id"]]
         required = row.get("required_name") or (
             source_meta.get("required_name") if len(picks) == 1 else None
         )
+        # Retired names from --drop-names stay reserved unless a keeper reclaims them.
+        reserved = set(drop_name_set)
         try:
-            name = pick_library_name(set(taken) | set(preview_names), required)
+            name = pick_library_name(set(taken) | set(preview_names) | reserved, required)
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
@@ -1055,7 +1240,7 @@ def main(argv: list[str] | None = None) -> int:
     if not picks:
         print("error: nothing to apply", file=sys.stderr)
         return 2
-    applied = apply_batch(picks, used, source_meta, taken, update_app=True)
+    applied = apply_batch(picks, used, source_meta, set(taken) | set(drop_name_set), update_app=True)
     for rec in applied:
         print(f"wrote {rec['library_name']}: {rec['reference']} {rec['preview']} ({rec['duration_seconds']}s)")
     return 0

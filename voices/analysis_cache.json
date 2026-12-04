@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "clips": {
     "unmute-donations:0a67:enhanced": {
       "quality": {
@@ -27,7 +27,18 @@
       "language": "tl",
       "language_confidence": 0.645,
       "text_is_english": true,
-      "text_english_ratio": 1.0
+      "text_english_ratio": 1.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.497,
+        "bak_mos": 4.023,
+        "ovrl_mos": 3.236,
+        "p808_mos": 3.577,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1410:enhanced": {
       "quality": {
@@ -55,7 +66,18 @@
       "language": "en",
       "language_confidence": 0.942,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.603,
+        "bak_mos": 4.201,
+        "ovrl_mos": 3.381,
+        "p808_mos": 4.21,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1dd0:enhanced": {
       "quality": {
@@ -83,7 +105,18 @@
       "language": "en",
       "language_confidence": 0.689,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.419,
+        "bak_mos": 4.17,
+        "ovrl_mos": 3.189,
+        "p808_mos": 4.08,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:2181:enhanced": {
       "quality": {
@@ -111,7 +144,18 @@
       "language": "fr",
       "language_confidence": 0.945,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.748,
+        "bak_mos": 4.249,
+        "ovrl_mos": 3.586,
+        "p808_mos": 4.138,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:245e:enhanced": {
       "quality": {
@@ -139,7 +183,18 @@
       "language": "en",
       "language_confidence": 0.94,
       "text_is_english": true,
-      "text_english_ratio": 0.381
+      "text_english_ratio": 0.381,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.26,
+      "dnsmos": {
+        "sig_mos": 3.343,
+        "bak_mos": 4.117,
+        "ovrl_mos": 3.109,
+        "p808_mos": 4.038,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:29da:enhanced": {
       "quality": {
@@ -167,7 +222,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.316
+      "text_english_ratio": 0.316,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.4,
+      "dnsmos": {
+        "sig_mos": 3.484,
+        "bak_mos": 3.726,
+        "ovrl_mos": 3.101,
+        "p808_mos": 4.152,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:30c5:original": {
       "quality": {
@@ -195,7 +261,18 @@
       "language": "en",
       "language_confidence": 0.967,
       "text_is_english": true,
-      "text_english_ratio": 0.375
+      "text_english_ratio": 0.375,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -17.82,
+      "dnsmos": {
+        "sig_mos": 3.195,
+        "bak_mos": 4.081,
+        "ovrl_mos": 2.957,
+        "p808_mos": 4.316,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3973:enhanced": {
       "quality": {
@@ -223,7 +300,18 @@
       "language": "en",
       "language_confidence": 0.994,
       "text_is_english": true,
-      "text_english_ratio": 0.364
+      "text_english_ratio": 0.364,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.648,
+        "bak_mos": 4.166,
+        "ovrl_mos": 3.426,
+        "p808_mos": 4.111,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4189:original": {
       "quality": {
@@ -251,7 +339,18 @@
       "language": "hi",
       "language_confidence": 0.923,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 10500.0,
+      "source_lufs": -21.07,
+      "dnsmos": {
+        "sig_mos": 2.975,
+        "bak_mos": 3.953,
+        "ovrl_mos": 2.706,
+        "p808_mos": 3.722,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:468c:enhanced": {
       "quality": {
@@ -279,7 +378,18 @@
       "language": "en",
       "language_confidence": 0.728,
       "text_is_english": true,
-      "text_english_ratio": 0.538
+      "text_english_ratio": 0.538,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.583,
+        "bak_mos": 4.168,
+        "ovrl_mos": 3.356,
+        "p808_mos": 4.005,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4b13:original": {
       "quality": {
@@ -307,7 +417,18 @@
       "language": "en",
       "language_confidence": 0.874,
       "text_is_english": true,
-      "text_english_ratio": 0.364
+      "text_english_ratio": 0.364,
+      "bandwidth_hz": 8500.0,
+      "source_lufs": -14.21,
+      "dnsmos": {
+        "sig_mos": 2.939,
+        "bak_mos": 4.124,
+        "ovrl_mos": 2.772,
+        "p808_mos": 4.129,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4b70:enhanced": {
       "quality": {
@@ -335,7 +456,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.421
+      "text_english_ratio": 0.421,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.71,
+        "bak_mos": 4.2,
+        "ovrl_mos": 3.509,
+        "p808_mos": 4.212,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5b55:enhanced": {
       "quality": {
@@ -363,7 +495,18 @@
       "language": "en",
       "language_confidence": 0.918,
       "text_is_english": true,
-      "text_english_ratio": 0.292
+      "text_english_ratio": 0.292,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.362,
+        "bak_mos": 3.833,
+        "ovrl_mos": 3.027,
+        "p808_mos": 4.083,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:6148:enhanced": {
       "quality": {
@@ -391,7 +534,18 @@
       "language": "en",
       "language_confidence": 0.94,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.13,
+      "dnsmos": {
+        "sig_mos": 3.575,
+        "bak_mos": 4.081,
+        "ovrl_mos": 3.297,
+        "p808_mos": 3.96,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:617b:enhanced": {
       "quality": {
@@ -419,7 +573,18 @@
       "language": "en",
       "language_confidence": 0.931,
       "text_is_english": true,
-      "text_english_ratio": 0.273
+      "text_english_ratio": 0.273,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.81,
+      "dnsmos": {
+        "sig_mos": 3.501,
+        "bak_mos": 4.054,
+        "ovrl_mos": 3.223,
+        "p808_mos": 4.231,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7020:enhanced": {
       "quality": {
@@ -447,7 +612,18 @@
       "language": "en",
       "language_confidence": 0.945,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.0,
+      "dnsmos": {
+        "sig_mos": 3.731,
+        "bak_mos": 4.202,
+        "ovrl_mos": 3.52,
+        "p808_mos": 4.248,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7909:enhanced": {
       "quality": {
@@ -475,7 +651,18 @@
       "language": "en",
       "language_confidence": 0.855,
       "text_is_english": true,
-      "text_english_ratio": 0.519
+      "text_english_ratio": 0.519,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.21,
+      "dnsmos": {
+        "sig_mos": 3.606,
+        "bak_mos": 3.998,
+        "ovrl_mos": 3.283,
+        "p808_mos": 4.083,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7b2b:enhanced": {
       "quality": {
@@ -503,7 +690,18 @@
       "language": "en",
       "language_confidence": 0.834,
       "text_is_english": true,
-      "text_english_ratio": 0.381
+      "text_english_ratio": 0.381,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.09,
+      "dnsmos": {
+        "sig_mos": 3.543,
+        "bak_mos": 4.15,
+        "ovrl_mos": 3.293,
+        "p808_mos": 3.86,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8935:enhanced": {
       "quality": {
@@ -531,7 +729,18 @@
       "language": "en",
       "language_confidence": 0.981,
       "text_is_english": true,
-      "text_english_ratio": 0.357
+      "text_english_ratio": 0.357,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.11,
+      "dnsmos": {
+        "sig_mos": 3.529,
+        "bak_mos": 4.03,
+        "ovrl_mos": 3.252,
+        "p808_mos": 4.166,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8dc9:original": {
       "quality": {
@@ -559,7 +768,18 @@
       "language": "en",
       "language_confidence": 0.615,
       "text_is_english": true,
-      "text_english_ratio": 0.375
+      "text_english_ratio": 0.375,
+      "bandwidth_hz": 7300.0,
+      "source_lufs": -26.0,
+      "dnsmos": {
+        "sig_mos": 3.153,
+        "bak_mos": 3.986,
+        "ovrl_mos": 2.885,
+        "p808_mos": 3.689,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8f15:enhanced": {
       "quality": {
@@ -587,7 +807,18 @@
       "language": "en",
       "language_confidence": 0.896,
       "text_is_english": true,
-      "text_english_ratio": 0.519
+      "text_english_ratio": 0.519,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.11,
+      "dnsmos": {
+        "sig_mos": 3.657,
+        "bak_mos": 4.159,
+        "ovrl_mos": 3.431,
+        "p808_mos": 4.059,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:92f0:enhanced": {
       "quality": {
@@ -615,7 +846,18 @@
       "language": "en",
       "language_confidence": 0.495,
       "text_is_english": true,
-      "text_english_ratio": 0.25
+      "text_english_ratio": 0.25,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.353,
+        "bak_mos": 4.129,
+        "ovrl_mos": 3.112,
+        "p808_mos": 3.765,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9a2e:original": {
       "quality": {
@@ -643,7 +885,18 @@
       "language": "en",
       "language_confidence": 0.886,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 8900.0,
+      "source_lufs": -15.86,
+      "dnsmos": {
+        "sig_mos": 3.103,
+        "bak_mos": 4.059,
+        "ovrl_mos": 2.841,
+        "p808_mos": 3.998,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9a66:original": {
       "quality": {
@@ -671,7 +924,18 @@
       "language": "en",
       "language_confidence": 0.888,
       "text_is_english": true,
-      "text_english_ratio": 0.471
+      "text_english_ratio": 0.471,
+      "bandwidth_hz": 11100.0,
+      "source_lufs": -15.73,
+      "dnsmos": {
+        "sig_mos": 3.293,
+        "bak_mos": 4.067,
+        "ovrl_mos": 3.035,
+        "p808_mos": 3.896,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:54c5bf4af668:enhanced": {
       "quality": {
@@ -699,7 +963,18 @@
       "language": "en",
       "language_confidence": 0.782,
       "text_is_english": true,
-      "text_english_ratio": 0.375
+      "text_english_ratio": 0.375,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.87,
+      "dnsmos": {
+        "sig_mos": 3.17,
+        "bak_mos": 4.13,
+        "ovrl_mos": 2.965,
+        "p808_mos": 3.979,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:aaeda689aa03:enhanced": {
       "quality": {
@@ -727,7 +1002,18 @@
       "language": "en",
       "language_confidence": 0.796,
       "text_is_english": true,
-      "text_english_ratio": 0.35
+      "text_english_ratio": 0.35,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.573,
+        "bak_mos": 4.165,
+        "ovrl_mos": 3.35,
+        "p808_mos": 4.287,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4afbf94a8a76:enhanced": {
       "quality": {
@@ -755,7 +1041,18 @@
       "language": "en",
       "language_confidence": 0.933,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.145,
+        "bak_mos": 4.101,
+        "ovrl_mos": 2.932,
+        "p808_mos": 4.23,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1cb73cce6697:enhanced": {
       "quality": {
@@ -783,7 +1080,18 @@
       "language": "en",
       "language_confidence": 0.627,
       "text_is_english": true,
-      "text_english_ratio": 0.222
+      "text_english_ratio": 0.222,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.741,
+        "bak_mos": 4.24,
+        "ovrl_mos": 3.539,
+        "p808_mos": 4.011,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f2912273cd10:enhanced": {
       "quality": {
@@ -811,7 +1119,18 @@
       "language": "en",
       "language_confidence": 0.926,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.336,
+        "bak_mos": 4.06,
+        "ovrl_mos": 3.089,
+        "p808_mos": 3.883,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:08927c7a5167:original": {
       "quality": {
@@ -839,7 +1158,18 @@
       "language": "en",
       "language_confidence": 0.288,
       "text_is_english": true,
-      "text_english_ratio": 0.421
+      "text_english_ratio": 0.421,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -14.7,
+      "dnsmos": {
+        "sig_mos": 3.108,
+        "bak_mos": 3.991,
+        "ovrl_mos": 2.863,
+        "p808_mos": 4.179,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:337d371bee07:enhanced": {
       "quality": {
@@ -867,7 +1197,18 @@
       "language": "ms",
       "language_confidence": 0.724,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.17,
+      "dnsmos": {
+        "sig_mos": 3.435,
+        "bak_mos": 4.166,
+        "ovrl_mos": 3.216,
+        "p808_mos": 3.83,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:539b6bd4e78a:enhanced": {
       "quality": {
@@ -895,7 +1236,18 @@
       "language": "en",
       "language_confidence": 0.782,
       "text_is_english": true,
-      "text_english_ratio": 0.429
+      "text_english_ratio": 0.429,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.12,
+      "dnsmos": {
+        "sig_mos": 3.451,
+        "bak_mos": 3.8,
+        "ovrl_mos": 3.028,
+        "p808_mos": 4.207,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:fd969d2dec2b:original": {
       "quality": {
@@ -923,7 +1275,18 @@
       "language": "en",
       "language_confidence": 0.821,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -33.13,
+      "dnsmos": {
+        "sig_mos": 3.561,
+        "bak_mos": 4.197,
+        "ovrl_mos": 3.326,
+        "p808_mos": 3.576,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f21020556c66:enhanced": {
       "quality": {
@@ -951,7 +1314,18 @@
       "language": "en",
       "language_confidence": 0.606,
       "text_is_english": true,
-      "text_english_ratio": 0.25
+      "text_english_ratio": 0.25,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.578,
+        "bak_mos": 4.182,
+        "ovrl_mos": 3.359,
+        "p808_mos": 3.98,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4589c74c0a63:enhanced": {
       "quality": {
@@ -979,7 +1353,18 @@
       "language": "en",
       "language_confidence": 0.988,
       "text_is_english": true,
-      "text_english_ratio": 0.25
+      "text_english_ratio": 0.25,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.503,
+        "bak_mos": 4.018,
+        "ovrl_mos": 3.212,
+        "p808_mos": 4.129,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:726064c955da:enhanced": {
       "quality": {
@@ -1007,7 +1392,18 @@
       "language": "en",
       "language_confidence": 0.998,
       "text_is_english": true,
-      "text_english_ratio": 0.435
+      "text_english_ratio": 0.435,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.677,
+        "bak_mos": 4.202,
+        "ovrl_mos": 3.47,
+        "p808_mos": 3.951,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:33bbe0a254f0:enhanced": {
       "quality": {
@@ -1035,7 +1431,18 @@
       "language": "en",
       "language_confidence": 0.867,
       "text_is_english": true,
-      "text_english_ratio": 0.37
+      "text_english_ratio": 0.37,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.674,
+        "bak_mos": 4.177,
+        "ovrl_mos": 3.432,
+        "p808_mos": 4.169,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5f2b1ce5a0ba:enhanced": {
       "quality": {
@@ -1063,7 +1470,18 @@
       "language": "es",
       "language_confidence": 0.936,
       "text_is_english": false,
-      "text_english_ratio": 0.087
+      "text_english_ratio": 0.087,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.679,
+        "bak_mos": 4.186,
+        "ovrl_mos": 3.462,
+        "p808_mos": 4.016,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:774553ffa029:enhanced": {
       "quality": {
@@ -1091,7 +1509,18 @@
       "language": "es",
       "language_confidence": 0.967,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.354,
+        "bak_mos": 3.895,
+        "ovrl_mos": 3.037,
+        "p808_mos": 4.163,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0028e6559add:enhanced": {
       "quality": {
@@ -1119,7 +1548,18 @@
       "language": "es",
       "language_confidence": 0.983,
       "text_is_english": false,
-      "text_english_ratio": 0.048
+      "text_english_ratio": 0.048,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.614,
+        "bak_mos": 4.191,
+        "ovrl_mos": 3.421,
+        "p808_mos": 4.106,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a408fa1461e6:enhanced": {
       "quality": {
@@ -1147,7 +1587,18 @@
       "language": "en",
       "language_confidence": 0.993,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.79,
+      "dnsmos": {
+        "sig_mos": 3.682,
+        "bak_mos": 4.14,
+        "ovrl_mos": 3.452,
+        "p808_mos": 4.282,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b5341f6aa459:enhanced": {
       "quality": {
@@ -1175,7 +1626,18 @@
       "language": "en",
       "language_confidence": 0.925,
       "text_is_english": true,
-      "text_english_ratio": 0.286
+      "text_english_ratio": 0.286,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.642,
+        "bak_mos": 4.126,
+        "ovrl_mos": 3.382,
+        "p808_mos": 3.794,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e8fd78dc3cb7:enhanced": {
       "quality": {
@@ -1203,7 +1665,18 @@
       "language": "en",
       "language_confidence": 0.963,
       "text_is_english": true,
-      "text_english_ratio": 0.389
+      "text_english_ratio": 0.389,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.376,
+        "bak_mos": 4.086,
+        "ovrl_mos": 3.118,
+        "p808_mos": 4.164,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4a53a73289af:original": {
       "quality": {
@@ -1231,7 +1704,18 @@
       "language": "en",
       "language_confidence": 0.945,
       "text_is_english": true,
-      "text_english_ratio": 0.231
+      "text_english_ratio": 0.231,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -27.06,
+      "dnsmos": {
+        "sig_mos": 3.657,
+        "bak_mos": 4.202,
+        "ovrl_mos": 3.428,
+        "p808_mos": 4.178,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b5cd131a8de4:original": {
       "quality": {
@@ -1259,7 +1743,18 @@
       "language": "en",
       "language_confidence": 0.474,
       "text_is_english": true,
-      "text_english_ratio": 0.409
+      "text_english_ratio": 0.409,
+      "bandwidth_hz": 7900.0,
+      "source_lufs": -23.38,
+      "dnsmos": {
+        "sig_mos": 2.759,
+        "bak_mos": 3.88,
+        "ovrl_mos": 2.493,
+        "p808_mos": 2.605,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:84ceef5b0773:original": {
       "quality": {
@@ -1287,7 +1782,18 @@
       "language": "en",
       "language_confidence": 0.935,
       "text_is_english": true,
-      "text_english_ratio": 0.45
+      "text_english_ratio": 0.45,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -23.3,
+      "dnsmos": {
+        "sig_mos": 3.38,
+        "bak_mos": 4.159,
+        "ovrl_mos": 3.16,
+        "p808_mos": 3.926,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9a3f34a3a81e:enhanced": {
       "quality": {
@@ -1315,7 +1821,18 @@
       "language": "en",
       "language_confidence": 0.993,
       "text_is_english": true,
-      "text_english_ratio": 0.364
+      "text_english_ratio": 0.364,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.399,
+        "bak_mos": 4.092,
+        "ovrl_mos": 3.16,
+        "p808_mos": 3.898,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9251f2de296d:enhanced": {
       "quality": {
@@ -1343,7 +1860,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.214
+      "text_english_ratio": 0.214,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.73,
+      "dnsmos": {
+        "sig_mos": 3.375,
+        "bak_mos": 4.046,
+        "ovrl_mos": 3.105,
+        "p808_mos": 4.193,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:6ec622dc4311:original": {
       "quality": {
@@ -1371,7 +1899,18 @@
       "language": "es",
       "language_confidence": 0.953,
       "text_is_english": false,
-      "text_english_ratio": 0.059
+      "text_english_ratio": 0.059,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -15.12,
+      "dnsmos": {
+        "sig_mos": 3.394,
+        "bak_mos": 3.941,
+        "ovrl_mos": 3.096,
+        "p808_mos": 4.046,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a5fd7efe3160:original": {
       "quality": {
@@ -1399,7 +1938,18 @@
       "language": "en",
       "language_confidence": 0.997,
       "text_is_english": true,
-      "text_english_ratio": 0.458
+      "text_english_ratio": 0.458,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -26.04,
+      "dnsmos": {
+        "sig_mos": 3.337,
+        "bak_mos": 4.016,
+        "ovrl_mos": 3.042,
+        "p808_mos": 4.041,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8efbecc05640:enhanced": {
       "quality": {
@@ -1427,7 +1977,18 @@
       "language": "en",
       "language_confidence": 0.979,
       "text_is_english": true,
-      "text_english_ratio": 0.562
+      "text_english_ratio": 0.562,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.5,
+      "dnsmos": {
+        "sig_mos": 3.379,
+        "bak_mos": 3.931,
+        "ovrl_mos": 3.065,
+        "p808_mos": 3.604,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1c7ce71ab9df:original": {
       "quality": {
@@ -1455,7 +2016,18 @@
       "language": "en",
       "language_confidence": 0.964,
       "text_is_english": true,
-      "text_english_ratio": 0.37
+      "text_english_ratio": 0.37,
+      "bandwidth_hz": 8900.0,
+      "source_lufs": -23.25,
+      "dnsmos": {
+        "sig_mos": 2.807,
+        "bak_mos": 3.922,
+        "ovrl_mos": 2.572,
+        "p808_mos": 3.922,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5582af5f3f43:original": {
       "quality": {
@@ -1483,7 +2055,18 @@
       "language": "es",
       "language_confidence": 0.963,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -24.78,
+      "dnsmos": {
+        "sig_mos": 3.585,
+        "bak_mos": 3.683,
+        "ovrl_mos": 3.094,
+        "p808_mos": 4.201,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a27dbf26de05:enhanced": {
       "quality": {
@@ -1511,7 +2094,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.391
+      "text_english_ratio": 0.391,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.613,
+        "bak_mos": 4.193,
+        "ovrl_mos": 3.402,
+        "p808_mos": 4.282,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:319b448cf3fe:original": {
       "quality": {
@@ -1539,7 +2133,18 @@
       "language": "en",
       "language_confidence": 0.999,
       "text_is_english": true,
-      "text_english_ratio": 0.529
+      "text_english_ratio": 0.529,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -19.62,
+      "dnsmos": {
+        "sig_mos": 3.081,
+        "bak_mos": 3.934,
+        "ovrl_mos": 2.814,
+        "p808_mos": 3.77,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:cd974cef7162:original": {
       "quality": {
@@ -1567,7 +2172,18 @@
       "language": "en",
       "language_confidence": 0.899,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -24.45,
+      "dnsmos": {
+        "sig_mos": 3.588,
+        "bak_mos": 4.177,
+        "ovrl_mos": 3.356,
+        "p808_mos": 3.989,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:87e06507b260:original": {
       "quality": {
@@ -1595,7 +2211,18 @@
       "language": "lv",
       "language_confidence": 0.715,
       "text_is_english": false,
-      "text_english_ratio": 0.023
+      "text_english_ratio": 0.023,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -25.19,
+      "dnsmos": {
+        "sig_mos": 3.446,
+        "bak_mos": 4.053,
+        "ovrl_mos": 3.182,
+        "p808_mos": 3.971,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9eff0c230f5b:enhanced": {
       "quality": {
@@ -1623,7 +2250,18 @@
       "language": "en",
       "language_confidence": 0.937,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.279,
+        "bak_mos": 3.813,
+        "ovrl_mos": 2.929,
+        "p808_mos": 4.124,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:15dbc24cff13:enhanced": {
       "quality": {
@@ -1651,7 +2289,18 @@
       "language": "en",
       "language_confidence": 0.972,
       "text_is_english": true,
-      "text_english_ratio": 0.556
+      "text_english_ratio": 0.556,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.32,
+      "dnsmos": {
+        "sig_mos": 3.048,
+        "bak_mos": 4.069,
+        "ovrl_mos": 2.818,
+        "p808_mos": 3.461,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f1365c1b1694:original": {
       "quality": {
@@ -1679,7 +2328,18 @@
       "language": "en",
       "language_confidence": 0.945,
       "text_is_english": true,
-      "text_english_ratio": 0.391
+      "text_english_ratio": 0.391,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -20.16,
+      "dnsmos": {
+        "sig_mos": 3.387,
+        "bak_mos": 4.173,
+        "ovrl_mos": 3.171,
+        "p808_mos": 3.516,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7c40bcb39dcd:enhanced": {
       "quality": {
@@ -1707,7 +2367,18 @@
       "language": "en",
       "language_confidence": 0.932,
       "text_is_english": true,
-      "text_english_ratio": 0.571
+      "text_english_ratio": 0.571,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.37,
+      "dnsmos": {
+        "sig_mos": 3.174,
+        "bak_mos": 4.1,
+        "ovrl_mos": 2.951,
+        "p808_mos": 3.887,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:722a6784c282:enhanced": {
       "quality": {
@@ -1735,7 +2406,18 @@
       "language": "en",
       "language_confidence": 0.506,
       "text_is_english": true,
-      "text_english_ratio": 0.286
+      "text_english_ratio": 0.286,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.734,
+        "bak_mos": 4.196,
+        "ovrl_mos": 3.544,
+        "p808_mos": 4.024,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:eb01c9f9cabe:enhanced": {
       "quality": {
@@ -1763,7 +2445,18 @@
       "language": "es",
       "language_confidence": 0.992,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.643,
+        "bak_mos": 4.132,
+        "ovrl_mos": 3.418,
+        "p808_mos": 4.264,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d1bcd2478d89:enhanced": {
       "quality": {
@@ -1791,7 +2484,18 @@
       "language": "fr",
       "language_confidence": 0.976,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.77,
+      "dnsmos": {
+        "sig_mos": 3.686,
+        "bak_mos": 4.151,
+        "ovrl_mos": 3.47,
+        "p808_mos": 4.02,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c1616f1f5b2f:enhanced": {
       "quality": {
@@ -1819,7 +2523,18 @@
       "language": "en",
       "language_confidence": 0.551,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.686,
+        "bak_mos": 4.211,
+        "ovrl_mos": 3.468,
+        "p808_mos": 4.046,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a0d6f3c3b20f:enhanced": {
       "quality": {
@@ -1847,7 +2562,18 @@
       "language": "en",
       "language_confidence": 0.997,
       "text_is_english": true,
-      "text_english_ratio": 0.235
+      "text_english_ratio": 0.235,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.625,
+        "bak_mos": 4.099,
+        "ovrl_mos": 3.364,
+        "p808_mos": 4.119,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:069e0d3404f1:enhanced": {
       "quality": {
@@ -1875,7 +2601,18 @@
       "language": "en",
       "language_confidence": 0.38,
       "text_is_english": true,
-      "text_english_ratio": 0.583
+      "text_english_ratio": 0.583,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.322,
+        "bak_mos": 4.005,
+        "ovrl_mos": 3.041,
+        "p808_mos": 3.684,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:79f2413b218b:original": {
       "quality": {
@@ -1903,7 +2640,18 @@
       "language": "en",
       "language_confidence": 0.844,
       "text_is_english": true,
-      "text_english_ratio": 0.632
+      "text_english_ratio": 0.632,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -23.6,
+      "dnsmos": {
+        "sig_mos": 3.559,
+        "bak_mos": 4.144,
+        "ovrl_mos": 3.322,
+        "p808_mos": 4.121,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7e636b01916e:original": {
       "quality": {
@@ -1931,7 +2679,18 @@
       "language": "en",
       "language_confidence": 0.718,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 8900.0,
+      "source_lufs": -21.13,
+      "dnsmos": {
+        "sig_mos": 3.633,
+        "bak_mos": 4.147,
+        "ovrl_mos": 3.396,
+        "p808_mos": 3.955,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:500d2078d425:enhanced": {
       "quality": {
@@ -1959,7 +2718,18 @@
       "language": "tl",
       "language_confidence": 0.541,
       "text_is_english": true,
-      "text_english_ratio": 0.231
+      "text_english_ratio": 0.231,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.484,
+        "bak_mos": 4.168,
+        "ovrl_mos": 3.28,
+        "p808_mos": 4.006,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d04d74108632:enhanced": {
       "quality": {
@@ -1987,7 +2757,18 @@
       "language": "en",
       "language_confidence": 0.655,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.52,
+        "bak_mos": 4.143,
+        "ovrl_mos": 3.272,
+        "p808_mos": 3.695,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:64597b305233:enhanced": {
       "quality": {
@@ -2015,7 +2796,18 @@
       "language": "en",
       "language_confidence": 0.965,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.412,
+        "bak_mos": 4.081,
+        "ovrl_mos": 3.143,
+        "p808_mos": 2.988,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4272f3aeea66:enhanced": {
       "quality": {
@@ -2043,7 +2835,18 @@
       "language": "en",
       "language_confidence": 0.93,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.492,
+        "bak_mos": 4.08,
+        "ovrl_mos": 3.224,
+        "p808_mos": 3.838,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4b5996cf54d7:original": {
       "quality": {
@@ -2071,7 +2874,18 @@
       "language": "en",
       "language_confidence": 0.949,
       "text_is_english": true,
-      "text_english_ratio": 0.714
+      "text_english_ratio": 0.714,
+      "bandwidth_hz": 8700.0,
+      "source_lufs": -14.15,
+      "dnsmos": {
+        "sig_mos": 3.396,
+        "bak_mos": 4.007,
+        "ovrl_mos": 3.109,
+        "p808_mos": 3.935,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a582bf299fe9:original": {
       "quality": {
@@ -2099,7 +2913,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 8500.0,
+      "source_lufs": -14.18,
+      "dnsmos": {
+        "sig_mos": 3.589,
+        "bak_mos": 4.13,
+        "ovrl_mos": 3.355,
+        "p808_mos": 3.913,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:fa3543771d2c:enhanced": {
       "quality": {
@@ -2127,7 +2952,18 @@
       "language": "en",
       "language_confidence": 0.983,
       "text_is_english": true,
-      "text_english_ratio": 0.36
+      "text_english_ratio": 0.36,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.75,
+      "dnsmos": {
+        "sig_mos": 3.67,
+        "bak_mos": 4.136,
+        "ovrl_mos": 3.417,
+        "p808_mos": 4.333,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ab01ba045af2:enhanced": {
       "quality": {
@@ -2155,7 +2991,18 @@
       "language": "en",
       "language_confidence": 0.998,
       "text_is_english": true,
-      "text_english_ratio": 0.367
+      "text_english_ratio": 0.367,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.546,
+        "bak_mos": 4.06,
+        "ovrl_mos": 3.265,
+        "p808_mos": 3.837,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:855fe4438ad5:enhanced": {
       "quality": {
@@ -2183,7 +3030,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.602,
+        "bak_mos": 4.179,
+        "ovrl_mos": 3.379,
+        "p808_mos": 3.839,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:96bc923760ca:original": {
       "quality": {
@@ -2211,7 +3069,18 @@
       "language": "en",
       "language_confidence": 0.962,
       "text_is_english": true,
-      "text_english_ratio": 0.444
+      "text_english_ratio": 0.444,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -11.2,
+      "dnsmos": {
+        "sig_mos": 2.92,
+        "bak_mos": 3.374,
+        "ovrl_mos": 2.494,
+        "p808_mos": 3.633,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7f95ab16b10d:original": {
       "quality": {
@@ -2239,7 +3108,18 @@
       "language": "en",
       "language_confidence": 0.997,
       "text_is_english": true,
-      "text_english_ratio": 0.312
+      "text_english_ratio": 0.312,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -12.87,
+      "dnsmos": {
+        "sig_mos": 3.229,
+        "bak_mos": 3.929,
+        "ovrl_mos": 2.935,
+        "p808_mos": 3.852,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c059a0361602:enhanced": {
       "quality": {
@@ -2267,7 +3147,18 @@
       "language": "en",
       "language_confidence": 0.878,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.49,
+        "bak_mos": 3.984,
+        "ovrl_mos": 3.174,
+        "p808_mos": 3.899,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e71fbae1ec70:original": {
       "quality": {
@@ -2295,7 +3186,18 @@
       "language": "en",
       "language_confidence": 0.909,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 6900.0,
+      "source_lufs": -24.31,
+      "dnsmos": {
+        "sig_mos": 3.692,
+        "bak_mos": 4.229,
+        "ovrl_mos": 3.488,
+        "p808_mos": 4.116,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0bec7bd4b7c2:enhanced": {
       "quality": {
@@ -2323,7 +3225,18 @@
       "language": "en",
       "language_confidence": 0.875,
       "text_is_english": true,
-      "text_english_ratio": 0.414
+      "text_english_ratio": 0.414,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.81,
+      "dnsmos": {
+        "sig_mos": 3.484,
+        "bak_mos": 3.931,
+        "ovrl_mos": 3.161,
+        "p808_mos": 3.886,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:54c78a5971af:original": {
       "quality": {
@@ -2351,7 +3264,18 @@
       "language": "en",
       "language_confidence": 0.993,
       "text_is_english": true,
-      "text_english_ratio": 0.462
+      "text_english_ratio": 0.462,
+      "bandwidth_hz": 6700.0,
+      "source_lufs": -14.15,
+      "dnsmos": {
+        "sig_mos": 3.263,
+        "bak_mos": 4.137,
+        "ovrl_mos": 3.031,
+        "p808_mos": 3.634,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bb839f151895:original": {
       "quality": {
@@ -2379,7 +3303,18 @@
       "language": "en",
       "language_confidence": 0.805,
       "text_is_english": true,
-      "text_english_ratio": 0.267
+      "text_english_ratio": 0.267,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -14.92,
+      "dnsmos": {
+        "sig_mos": 3.053,
+        "bak_mos": 4.104,
+        "ovrl_mos": 2.84,
+        "p808_mos": 4.012,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d50437e4e098:enhanced": {
       "quality": {
@@ -2407,7 +3342,18 @@
       "language": "en",
       "language_confidence": 0.728,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.581,
+        "bak_mos": 4.167,
+        "ovrl_mos": 3.365,
+        "p808_mos": 4.202,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9dcda3dc0e0e:original": {
       "quality": {
@@ -2435,7 +3381,18 @@
       "language": "en",
       "language_confidence": 0.65,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 7900.0,
+      "source_lufs": -20.68,
+      "dnsmos": {
+        "sig_mos": 3.531,
+        "bak_mos": 4.18,
+        "ovrl_mos": 3.334,
+        "p808_mos": 3.976,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:24b210d2214d:enhanced": {
       "quality": {
@@ -2463,7 +3420,18 @@
       "language": "en",
       "language_confidence": 0.85,
       "text_is_english": true,
-      "text_english_ratio": 0.312
+      "text_english_ratio": 0.312,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.338,
+        "bak_mos": 4.159,
+        "ovrl_mos": 3.116,
+        "p808_mos": 4.131,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:fc0639740827:enhanced": {
       "quality": {
@@ -2491,7 +3459,18 @@
       "language": "en",
       "language_confidence": 0.964,
       "text_is_english": true,
-      "text_english_ratio": 0.625
+      "text_english_ratio": 0.625,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.555,
+        "bak_mos": 4.178,
+        "ovrl_mos": 3.322,
+        "p808_mos": 3.775,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8c02223c1220:original": {
       "quality": {
@@ -2519,7 +3498,18 @@
       "language": "en",
       "language_confidence": 0.997,
       "text_is_english": true,
-      "text_english_ratio": 0.419
+      "text_english_ratio": 0.419,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -21.4,
+      "dnsmos": {
+        "sig_mos": 2.989,
+        "bak_mos": 3.767,
+        "ovrl_mos": 2.655,
+        "p808_mos": 3.392,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:de5a244382a4:original": {
       "quality": {
@@ -2547,7 +3537,18 @@
       "language": "en",
       "language_confidence": 0.412,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -15.22,
+      "dnsmos": {
+        "sig_mos": 2.086,
+        "bak_mos": 3.243,
+        "ovrl_mos": 1.821,
+        "p808_mos": 3.47,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3c018fa31603:enhanced": {
       "quality": {
@@ -2575,7 +3576,18 @@
       "language": "en",
       "language_confidence": 0.985,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.68,
+      "dnsmos": {
+        "sig_mos": 3.589,
+        "bak_mos": 4.18,
+        "ovrl_mos": 3.368,
+        "p808_mos": 4.445,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3b5181f5f974:enhanced": {
       "quality": {
@@ -2603,7 +3615,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.562
+      "text_english_ratio": 0.562,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.51,
+        "bak_mos": 4.162,
+        "ovrl_mos": 3.274,
+        "p808_mos": 4.094,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:232022b3b31e:enhanced": {
       "quality": {
@@ -2631,7 +3654,18 @@
       "language": "en",
       "language_confidence": 0.955,
       "text_is_english": true,
-      "text_english_ratio": 0.391
+      "text_english_ratio": 0.391,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.83,
+      "dnsmos": {
+        "sig_mos": 2.863,
+        "bak_mos": 3.638,
+        "ovrl_mos": 2.512,
+        "p808_mos": 3.998,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:cfef3a4e1af7:enhanced": {
       "quality": {
@@ -2659,7 +3693,18 @@
       "language": "en",
       "language_confidence": 0.994,
       "text_is_english": true,
-      "text_english_ratio": 0.304
+      "text_english_ratio": 0.304,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.638,
+        "bak_mos": 4.192,
+        "ovrl_mos": 3.45,
+        "p808_mos": 4.222,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:569a0561bb9b:original": {
       "quality": {
@@ -2687,7 +3732,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.31
+      "text_english_ratio": 0.31,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -26.09,
+      "dnsmos": {
+        "sig_mos": 3.686,
+        "bak_mos": 4.172,
+        "ovrl_mos": 3.471,
+        "p808_mos": 4.192,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a5d041d402a5:enhanced": {
       "quality": {
@@ -2715,7 +3771,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.263
+      "text_english_ratio": 0.263,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.59,
+        "bak_mos": 4.208,
+        "ovrl_mos": 3.383,
+        "p808_mos": 4.117,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c77524386b3f:enhanced": {
       "quality": {
@@ -2743,7 +3810,18 @@
       "language": "pt",
       "language_confidence": 0.468,
       "text_is_english": false,
-      "text_english_ratio": 0.053
+      "text_english_ratio": 0.053,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.86,
+      "dnsmos": {
+        "sig_mos": 3.57,
+        "bak_mos": 4.101,
+        "ovrl_mos": 3.319,
+        "p808_mos": 3.649,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0ef87b1a4647:enhanced": {
       "quality": {
@@ -2771,7 +3849,18 @@
       "language": "es",
       "language_confidence": 0.99,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.621,
+        "bak_mos": 4.191,
+        "ovrl_mos": 3.379,
+        "p808_mos": 4.172,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ce9f3c6c5219:enhanced": {
       "quality": {
@@ -2799,7 +3888,18 @@
       "language": "en",
       "language_confidence": 0.939,
       "text_is_english": true,
-      "text_english_ratio": 0.227
+      "text_english_ratio": 0.227,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.56,
+      "dnsmos": {
+        "sig_mos": 3.676,
+        "bak_mos": 4.204,
+        "ovrl_mos": 3.485,
+        "p808_mos": 4.173,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1ca86f03fc6a:enhanced": {
       "quality": {
@@ -2827,7 +3927,18 @@
       "language": "fr",
       "language_confidence": 0.993,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.64,
+      "dnsmos": {
+        "sig_mos": 3.702,
+        "bak_mos": 4.108,
+        "ovrl_mos": 3.469,
+        "p808_mos": 4.213,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:17ac6be2747c:enhanced": {
       "quality": {
@@ -2855,7 +3966,18 @@
       "language": "en",
       "language_confidence": 0.855,
       "text_is_english": true,
-      "text_english_ratio": 0.621
+      "text_english_ratio": 0.621,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.35,
+      "dnsmos": {
+        "sig_mos": 3.629,
+        "bak_mos": 4.119,
+        "ovrl_mos": 3.404,
+        "p808_mos": 4.046,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5904f0ec1aee:enhanced": {
       "quality": {
@@ -2883,7 +4005,18 @@
       "language": "en",
       "language_confidence": 0.624,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.82,
+      "dnsmos": {
+        "sig_mos": 3.453,
+        "bak_mos": 4.117,
+        "ovrl_mos": 3.21,
+        "p808_mos": 3.716,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:26d4f0abda62:enhanced": {
       "quality": {
@@ -2911,7 +4044,18 @@
       "language": "en",
       "language_confidence": 0.796,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.744,
+        "bak_mos": 4.181,
+        "ovrl_mos": 3.518,
+        "p808_mos": 4.162,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0e35370b04d0:original": {
       "quality": {
@@ -2939,7 +4083,18 @@
       "language": "fr",
       "language_confidence": 0.978,
       "text_is_english": false,
-      "text_english_ratio": 0.071
+      "text_english_ratio": 0.071,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -22.41,
+      "dnsmos": {
+        "sig_mos": 3.527,
+        "bak_mos": 3.958,
+        "ovrl_mos": 3.175,
+        "p808_mos": 3.909,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8e11f067c49a:enhanced": {
       "quality": {
@@ -2967,7 +4122,18 @@
       "language": "en",
       "language_confidence": 0.996,
       "text_is_english": true,
-      "text_english_ratio": 0.636
+      "text_english_ratio": 0.636,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.559,
+        "bak_mos": 4.196,
+        "ovrl_mos": 3.354,
+        "p808_mos": 4.169,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ef2e75f4873a:enhanced": {
       "quality": {
@@ -2995,7 +4161,18 @@
       "language": "en",
       "language_confidence": 0.657,
       "text_is_english": true,
-      "text_english_ratio": 0.531
+      "text_english_ratio": 0.531,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.26,
+      "dnsmos": {
+        "sig_mos": 3.529,
+        "bak_mos": 4.171,
+        "ovrl_mos": 3.309,
+        "p808_mos": 4.133,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c78ef09e2c6a:enhanced": {
       "quality": {
@@ -3023,7 +4200,18 @@
       "language": "en",
       "language_confidence": 0.991,
       "text_is_english": true,
-      "text_english_ratio": 0.375
+      "text_english_ratio": 0.375,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.478,
+        "bak_mos": 4.061,
+        "ovrl_mos": 3.198,
+        "p808_mos": 3.998,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:872852522831:enhanced": {
       "quality": {
@@ -3051,7 +4239,18 @@
       "language": "en",
       "language_confidence": 0.621,
       "text_is_english": true,
-      "text_english_ratio": 0.357
+      "text_english_ratio": 0.357,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.142,
+        "bak_mos": 4.085,
+        "ovrl_mos": 2.894,
+        "p808_mos": 3.839,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9a9ca63ef291:original": {
       "quality": {
@@ -3079,7 +4278,18 @@
       "language": "en",
       "language_confidence": 0.998,
       "text_is_english": true,
-      "text_english_ratio": 0.312
+      "text_english_ratio": 0.312,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -25.66,
+      "dnsmos": {
+        "sig_mos": 3.319,
+        "bak_mos": 3.864,
+        "ovrl_mos": 2.995,
+        "p808_mos": 3.847,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:69105adbf07f:enhanced": {
       "quality": {
@@ -3107,7 +4317,18 @@
       "language": "sw",
       "language_confidence": 0.407,
       "text_is_english": false,
-      "text_english_ratio": 0.032
+      "text_english_ratio": 0.032,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.03,
+      "dnsmos": {
+        "sig_mos": 3.65,
+        "bak_mos": 4.222,
+        "ovrl_mos": 3.452,
+        "p808_mos": 4.16,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f62b7deaaa00:enhanced": {
       "quality": {
@@ -3135,7 +4356,18 @@
       "language": "en",
       "language_confidence": 0.905,
       "text_is_english": true,
-      "text_english_ratio": 0.278
+      "text_english_ratio": 0.278,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.563,
+        "bak_mos": 4.192,
+        "ovrl_mos": 3.361,
+        "p808_mos": 3.967,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:67c7b70da925:enhanced": {
       "quality": {
@@ -3163,7 +4395,18 @@
       "language": "en",
       "language_confidence": 0.979,
       "text_is_english": true,
-      "text_english_ratio": 0.389
+      "text_english_ratio": 0.389,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.07,
+      "dnsmos": {
+        "sig_mos": 3.655,
+        "bak_mos": 4.147,
+        "ovrl_mos": 3.404,
+        "p808_mos": 3.987,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d05069fe3b00:original": {
       "quality": {
@@ -3191,7 +4434,18 @@
       "language": "la",
       "language_confidence": 0.437,
       "text_is_english": true,
-      "text_english_ratio": 0.476
+      "text_english_ratio": 0.476,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -15.59,
+      "dnsmos": {
+        "sig_mos": 3.506,
+        "bak_mos": 3.982,
+        "ovrl_mos": 3.199,
+        "p808_mos": 3.839,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9b20d88e4da1:enhanced": {
       "quality": {
@@ -3219,7 +4473,18 @@
       "language": "es",
       "language_confidence": 0.976,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.76,
+      "dnsmos": {
+        "sig_mos": 3.645,
+        "bak_mos": 4.208,
+        "ovrl_mos": 3.427,
+        "p808_mos": 4.142,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e9b0fbe77d05:enhanced": {
       "quality": {
@@ -3247,7 +4512,18 @@
       "language": "en",
       "language_confidence": 0.945,
       "text_is_english": true,
-      "text_english_ratio": 0.318
+      "text_english_ratio": 0.318,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.07,
+      "dnsmos": {
+        "sig_mos": 3.547,
+        "bak_mos": 4.169,
+        "ovrl_mos": 3.332,
+        "p808_mos": 3.981,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8bd6d8c54d64:enhanced": {
       "quality": {
@@ -3275,7 +4551,18 @@
       "language": "en",
       "language_confidence": 0.984,
       "text_is_english": true,
-      "text_english_ratio": 0.273
+      "text_english_ratio": 0.273,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.29,
+      "dnsmos": {
+        "sig_mos": 3.678,
+        "bak_mos": 4.155,
+        "ovrl_mos": 3.442,
+        "p808_mos": 4.22,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e2018d45a445:enhanced": {
       "quality": {
@@ -3303,7 +4590,18 @@
       "language": "id",
       "language_confidence": 0.889,
       "text_is_english": true,
-      "text_english_ratio": 0.353
+      "text_english_ratio": 0.353,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.414,
+        "bak_mos": 3.954,
+        "ovrl_mos": 3.092,
+        "p808_mos": 4.105,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3c1d4863186c:enhanced": {
       "quality": {
@@ -3331,7 +4629,18 @@
       "language": "en",
       "language_confidence": 0.998,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.13,
+      "dnsmos": {
+        "sig_mos": 3.701,
+        "bak_mos": 4.21,
+        "ovrl_mos": 3.505,
+        "p808_mos": 3.758,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:db0b8a2eec41:original": {
       "quality": {
@@ -3359,7 +4668,18 @@
       "language": "en",
       "language_confidence": 0.886,
       "text_is_english": true,
-      "text_english_ratio": 0.28
+      "text_english_ratio": 0.28,
+      "bandwidth_hz": 7700.0,
+      "source_lufs": -25.89,
+      "dnsmos": {
+        "sig_mos": 3.483,
+        "bak_mos": 3.9,
+        "ovrl_mos": 3.128,
+        "p808_mos": 3.684,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ef50fc7903e1:enhanced": {
       "quality": {
@@ -3387,7 +4707,18 @@
       "language": "bn",
       "language_confidence": 0.75,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.18,
+      "dnsmos": {
+        "sig_mos": 3.64,
+        "bak_mos": 4.187,
+        "ovrl_mos": 3.414,
+        "p808_mos": 4.102,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3625f463173a:original": {
       "quality": {
@@ -3415,7 +4746,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.421
+      "text_english_ratio": 0.421,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -16.63,
+      "dnsmos": {
+        "sig_mos": 3.026,
+        "bak_mos": 3.359,
+        "ovrl_mos": 2.562,
+        "p808_mos": 3.918,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:79f9cc2190f5:enhanced": {
       "quality": {
@@ -3443,7 +4785,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.617,
+        "bak_mos": 4.216,
+        "ovrl_mos": 3.42,
+        "p808_mos": 4.089,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:203e7fbd4c3b:original": {
       "quality": {
@@ -3471,7 +4824,18 @@
       "language": "en",
       "language_confidence": 0.999,
       "text_is_english": true,
-      "text_english_ratio": 0.474
+      "text_english_ratio": 0.474,
+      "bandwidth_hz": 9700.0,
+      "source_lufs": -24.32,
+      "dnsmos": {
+        "sig_mos": 3.513,
+        "bak_mos": 3.969,
+        "ovrl_mos": 3.196,
+        "p808_mos": 4.091,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d50ff8506fbf:enhanced": {
       "quality": {
@@ -3499,7 +4863,18 @@
       "language": "en",
       "language_confidence": 0.871,
       "text_is_english": true,
-      "text_english_ratio": 0.407
+      "text_english_ratio": 0.407,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.5,
+      "dnsmos": {
+        "sig_mos": 3.451,
+        "bak_mos": 4.021,
+        "ovrl_mos": 3.195,
+        "p808_mos": 4.102,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e626ae8301c0:enhanced": {
       "quality": {
@@ -3527,7 +4902,18 @@
       "language": "en",
       "language_confidence": 0.966,
       "text_is_english": true,
-      "text_english_ratio": 0.292
+      "text_english_ratio": 0.292,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -22.35,
+      "dnsmos": {
+        "sig_mos": 3.68,
+        "bak_mos": 4.217,
+        "ovrl_mos": 3.461,
+        "p808_mos": 4.123,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8b184ec59bea:enhanced": {
       "quality": {
@@ -3555,7 +4941,18 @@
       "language": "en",
       "language_confidence": 0.98,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.539,
+        "bak_mos": 4.133,
+        "ovrl_mos": 3.306,
+        "p808_mos": 4.033,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:32d9db4d5833:original": {
       "quality": {
@@ -3583,7 +4980,18 @@
       "language": "en",
       "language_confidence": 0.812,
       "text_is_english": true,
-      "text_english_ratio": 0.409
+      "text_english_ratio": 0.409,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -21.76,
+      "dnsmos": {
+        "sig_mos": 3.266,
+        "bak_mos": 3.681,
+        "ovrl_mos": 2.836,
+        "p808_mos": 4.092,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:09956f193158:enhanced": {
       "quality": {
@@ -3611,7 +5019,18 @@
       "language": "en",
       "language_confidence": 0.911,
       "text_is_english": true,
-      "text_english_ratio": 0.222
+      "text_english_ratio": 0.222,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.56,
+      "dnsmos": {
+        "sig_mos": 3.654,
+        "bak_mos": 4.197,
+        "ovrl_mos": 3.434,
+        "p808_mos": 4.216,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:182408bbba9d:original": {
       "quality": {
@@ -3639,7 +5058,18 @@
       "language": "en",
       "language_confidence": 0.973,
       "text_is_english": true,
-      "text_english_ratio": 0.571
+      "text_english_ratio": 0.571,
+      "bandwidth_hz": 8900.0,
+      "source_lufs": -16.48,
+      "dnsmos": {
+        "sig_mos": 3.236,
+        "bak_mos": 4.126,
+        "ovrl_mos": 3.014,
+        "p808_mos": 3.898,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0bf873a6f940:enhanced": {
       "quality": {
@@ -3667,7 +5097,18 @@
       "language": "en",
       "language_confidence": 0.951,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.387,
+        "bak_mos": 3.978,
+        "ovrl_mos": 3.113,
+        "p808_mos": 4.165,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:44ca3f35cc56:original": {
       "quality": {
@@ -3695,7 +5136,18 @@
       "language": "en",
       "language_confidence": 0.469,
       "text_is_english": true,
-      "text_english_ratio": 0.444
+      "text_english_ratio": 0.444,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -11.96,
+      "dnsmos": {
+        "sig_mos": 3.237,
+        "bak_mos": 3.969,
+        "ovrl_mos": 2.949,
+        "p808_mos": 4.286,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a2c33e6025b8:enhanced": {
       "quality": {
@@ -3751,7 +5203,18 @@
       "language": "en",
       "language_confidence": 0.947,
       "text_is_english": true,
-      "text_english_ratio": 0.423
+      "text_english_ratio": 0.423,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.54,
+        "bak_mos": 4.066,
+        "ovrl_mos": 3.284,
+        "p808_mos": 3.964,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:df2f55301ae0:original": {
       "quality": {
@@ -3779,7 +5242,18 @@
       "language": "en",
       "language_confidence": 0.283,
       "text_is_english": true,
-      "text_english_ratio": 0.625
+      "text_english_ratio": 0.625,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -15.63,
+      "dnsmos": {
+        "sig_mos": 3.157,
+        "bak_mos": 3.469,
+        "ovrl_mos": 2.692,
+        "p808_mos": 3.948,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c3ffb559d5fd:enhanced": {
       "quality": {
@@ -3807,7 +5281,18 @@
       "language": "en",
       "language_confidence": 0.999,
       "text_is_english": true,
-      "text_english_ratio": 0.28
+      "text_english_ratio": 0.28,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.61,
+      "dnsmos": {
+        "sig_mos": 3.603,
+        "bak_mos": 4.198,
+        "ovrl_mos": 3.39,
+        "p808_mos": 4.317,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:854b96b1e6bf:enhanced": {
       "quality": {
@@ -3835,7 +5320,18 @@
       "language": "es",
       "language_confidence": 0.957,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.61,
+      "dnsmos": {
+        "sig_mos": 3.557,
+        "bak_mos": 4.136,
+        "ovrl_mos": 3.307,
+        "p808_mos": 4.032,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:65f3aef611b9:enhanced": {
       "quality": {
@@ -3863,7 +5359,18 @@
       "language": "es",
       "language_confidence": 0.978,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.505,
+        "bak_mos": 4.142,
+        "ovrl_mos": 3.267,
+        "p808_mos": 4.292,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:611e5781613c:enhanced": {
       "quality": {
@@ -3891,7 +5398,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.389
+      "text_english_ratio": 0.389,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.56,
+      "dnsmos": {
+        "sig_mos": 3.618,
+        "bak_mos": 4.186,
+        "ovrl_mos": 3.382,
+        "p808_mos": 4.114,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:814708bab7e1:enhanced": {
       "quality": {
@@ -3919,7 +5437,18 @@
       "language": "la",
       "language_confidence": 0.545,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.8,
+      "dnsmos": {
+        "sig_mos": 3.235,
+        "bak_mos": 3.89,
+        "ovrl_mos": 2.914,
+        "p808_mos": 3.734,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:778d42406886:enhanced": {
       "quality": {
@@ -3947,7 +5476,18 @@
       "language": "en",
       "language_confidence": 0.985,
       "text_is_english": true,
-      "text_english_ratio": 0.588
+      "text_english_ratio": 0.588,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.192,
+        "bak_mos": 3.88,
+        "ovrl_mos": 2.878,
+        "p808_mos": 3.739,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b797da6a556f:enhanced": {
       "quality": {
@@ -3975,7 +5515,18 @@
       "language": "fr",
       "language_confidence": 0.992,
       "text_is_english": false,
-      "text_english_ratio": 0.032
+      "text_english_ratio": 0.032,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.77,
+      "dnsmos": {
+        "sig_mos": 3.592,
+        "bak_mos": 4.05,
+        "ovrl_mos": 3.324,
+        "p808_mos": 4.19,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0249872f9078:enhanced": {
       "quality": {
@@ -4003,7 +5554,18 @@
       "language": "en",
       "language_confidence": 0.93,
       "text_is_english": true,
-      "text_english_ratio": 0.32
+      "text_english_ratio": 0.32,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.677,
+        "bak_mos": 4.185,
+        "ovrl_mos": 3.464,
+        "p808_mos": 4.27,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:22bf9aeeae7f:enhanced": {
       "quality": {
@@ -4031,7 +5593,18 @@
       "language": "yo",
       "language_confidence": 0.781,
       "text_is_english": true,
-      "text_english_ratio": 0.37
+      "text_english_ratio": 0.37,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.584,
+        "bak_mos": 4.171,
+        "ovrl_mos": 3.357,
+        "p808_mos": 4.276,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ff69fb528221:enhanced": {
       "quality": {
@@ -4059,7 +5632,18 @@
       "language": "en",
       "language_confidence": 0.92,
       "text_is_english": true,
-      "text_english_ratio": 0.316
+      "text_english_ratio": 0.316,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.583,
+        "bak_mos": 4.05,
+        "ovrl_mos": 3.316,
+        "p808_mos": 4.09,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d7c9aab62983:enhanced": {
       "quality": {
@@ -4087,7 +5671,18 @@
       "language": "en",
       "language_confidence": 0.999,
       "text_is_english": true,
-      "text_english_ratio": 0.444
+      "text_english_ratio": 0.444,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.32,
+      "dnsmos": {
+        "sig_mos": 3.356,
+        "bak_mos": 4.07,
+        "ovrl_mos": 3.102,
+        "p808_mos": 3.943,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c6a41cb98ea5:enhanced": {
       "quality": {
@@ -4115,7 +5710,18 @@
       "language": "en",
       "language_confidence": 0.847,
       "text_is_english": true,
-      "text_english_ratio": 0.348
+      "text_english_ratio": 0.348,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.77,
+      "dnsmos": {
+        "sig_mos": 3.306,
+        "bak_mos": 3.402,
+        "ovrl_mos": 2.777,
+        "p808_mos": 3.848,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:07a7c448c21e:enhanced": {
       "quality": {
@@ -4143,7 +5749,18 @@
       "language": "en",
       "language_confidence": 0.915,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.415,
+        "bak_mos": 4.113,
+        "ovrl_mos": 3.186,
+        "p808_mos": 4.18,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c28e1f6e29f6:enhanced": {
       "quality": {
@@ -4171,7 +5788,18 @@
       "language": "yo",
       "language_confidence": 0.635,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.759,
+        "bak_mos": 4.193,
+        "ovrl_mos": 3.547,
+        "p808_mos": 4.111,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ece007454c33:enhanced": {
       "quality": {
@@ -4199,7 +5827,18 @@
       "language": "ko",
       "language_confidence": 0.336,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.553,
+        "bak_mos": 4.166,
+        "ovrl_mos": 3.344,
+        "p808_mos": 4.228,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:78312e42da56:original": {
       "quality": {
@@ -4227,7 +5866,18 @@
       "language": "en",
       "language_confidence": 0.982,
       "text_is_english": true,
-      "text_english_ratio": 0.48
+      "text_english_ratio": 0.48,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -26.19,
+      "dnsmos": {
+        "sig_mos": 3.652,
+        "bak_mos": 4.156,
+        "ovrl_mos": 3.399,
+        "p808_mos": 3.991,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b0ac671ebbdf:enhanced": {
       "quality": {
@@ -4255,7 +5905,18 @@
       "language": "en",
       "language_confidence": 0.912,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.35,
+      "dnsmos": {
+        "sig_mos": 3.523,
+        "bak_mos": 3.994,
+        "ovrl_mos": 3.228,
+        "p808_mos": 3.927,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:73ab35d4cbde:enhanced": {
       "quality": {
@@ -4283,7 +5944,18 @@
       "language": "en",
       "language_confidence": 0.73,
       "text_is_english": true,
-      "text_english_ratio": 0.273
+      "text_english_ratio": 0.273,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.633,
+        "bak_mos": 4.156,
+        "ovrl_mos": 3.41,
+        "p808_mos": 4.096,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:93f65606aa76:original": {
       "quality": {
@@ -4311,7 +5983,18 @@
       "language": "fa",
       "language_confidence": 0.286,
       "text_is_english": true,
-      "text_english_ratio": 0.583
+      "text_english_ratio": 0.583,
+      "bandwidth_hz": 7500.0,
+      "source_lufs": -14.8,
+      "dnsmos": {
+        "sig_mos": 3.381,
+        "bak_mos": 4.084,
+        "ovrl_mos": 3.116,
+        "p808_mos": 4.011,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:6484be7e9e32:original": {
       "quality": {
@@ -4339,7 +6022,18 @@
       "language": "en",
       "language_confidence": 0.959,
       "text_is_english": true,
-      "text_english_ratio": 0.414
+      "text_english_ratio": 0.414,
+      "bandwidth_hz": 7500.0,
+      "source_lufs": -29.12,
+      "dnsmos": {
+        "sig_mos": 3.418,
+        "bak_mos": 4.123,
+        "ovrl_mos": 3.161,
+        "p808_mos": 3.863,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:86ba189afd1e:enhanced": {
       "quality": {
@@ -4367,7 +6061,18 @@
       "language": "en",
       "language_confidence": 0.986,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.26,
+      "dnsmos": {
+        "sig_mos": 3.642,
+        "bak_mos": 4.144,
+        "ovrl_mos": 3.401,
+        "p808_mos": 4.272,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e22d981ce395:enhanced": {
       "quality": {
@@ -4395,7 +6100,18 @@
       "language": "en",
       "language_confidence": 0.997,
       "text_is_english": true,
-      "text_english_ratio": 0.35
+      "text_english_ratio": 0.35,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.36,
+      "dnsmos": {
+        "sig_mos": 3.437,
+        "bak_mos": 3.99,
+        "ovrl_mos": 3.119,
+        "p808_mos": 4.075,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8030e7ddf7b3:enhanced": {
       "quality": {
@@ -4423,7 +6139,18 @@
       "language": "en",
       "language_confidence": 0.998,
       "text_is_english": true,
-      "text_english_ratio": 0.385
+      "text_english_ratio": 0.385,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.742,
+        "bak_mos": 4.169,
+        "ovrl_mos": 3.529,
+        "p808_mos": 4.233,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bb0b1c79858b:original": {
       "quality": {
@@ -4451,7 +6178,18 @@
       "language": "en",
       "language_confidence": 0.983,
       "text_is_english": true,
-      "text_english_ratio": 0.55
+      "text_english_ratio": 0.55,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -22.79,
+      "dnsmos": {
+        "sig_mos": 3.595,
+        "bak_mos": 4.109,
+        "ovrl_mos": 3.344,
+        "p808_mos": 4.3,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:805c775a65e0:enhanced": {
       "quality": {
@@ -4479,7 +6217,18 @@
       "language": "en",
       "language_confidence": 0.934,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.152,
+        "bak_mos": 4.063,
+        "ovrl_mos": 2.904,
+        "p808_mos": 4.05,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5f67ecca9176:original": {
       "quality": {
@@ -4507,7 +6256,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.294
+      "text_english_ratio": 0.294,
+      "bandwidth_hz": 8900.0,
+      "source_lufs": -21.15,
+      "dnsmos": {
+        "sig_mos": 3.416,
+        "bak_mos": 4.03,
+        "ovrl_mos": 3.143,
+        "p808_mos": 4.071,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5b7f5b8f4f0a:original": {
       "quality": {
@@ -4535,7 +6295,18 @@
       "language": "en",
       "language_confidence": 0.924,
       "text_is_english": true,
-      "text_english_ratio": 0.261
+      "text_english_ratio": 0.261,
+      "bandwidth_hz": 9100.0,
+      "source_lufs": -23.05,
+      "dnsmos": {
+        "sig_mos": 2.741,
+        "bak_mos": 3.888,
+        "ovrl_mos": 2.476,
+        "p808_mos": 3.875,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:7ed91c4cfdbc:enhanced": {
       "quality": {
@@ -4563,7 +6334,18 @@
       "language": "en",
       "language_confidence": 0.982,
       "text_is_english": true,
-      "text_english_ratio": 0.353
+      "text_english_ratio": 0.353,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.01,
+      "dnsmos": {
+        "sig_mos": 3.72,
+        "bak_mos": 4.254,
+        "ovrl_mos": 3.531,
+        "p808_mos": 4.11,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:25a0690ca195:enhanced": {
       "quality": {
@@ -4591,7 +6373,18 @@
       "language": "en",
       "language_confidence": 0.89,
       "text_is_english": true,
-      "text_english_ratio": 0.391
+      "text_english_ratio": 0.391,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.63,
+        "bak_mos": 4.096,
+        "ovrl_mos": 3.359,
+        "p808_mos": 4.215,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b18a36accfa9:enhanced": {
       "quality": {
@@ -4619,7 +6412,18 @@
       "language": "en",
       "language_confidence": 0.705,
       "text_is_english": true,
-      "text_english_ratio": 0.348
+      "text_english_ratio": 0.348,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.675,
+        "bak_mos": 4.222,
+        "ovrl_mos": 3.476,
+        "p808_mos": 3.883,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:271119628a86:enhanced": {
       "quality": {
@@ -4647,7 +6451,18 @@
       "language": "en",
       "language_confidence": 0.864,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.97,
+      "dnsmos": {
+        "sig_mos": 3.629,
+        "bak_mos": 4.092,
+        "ovrl_mos": 3.367,
+        "p808_mos": 3.731,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f8dc178b04ed:enhanced": {
       "quality": {
@@ -4675,7 +6490,18 @@
       "language": "en",
       "language_confidence": 0.952,
       "text_is_english": true,
-      "text_english_ratio": 0.444
+      "text_english_ratio": 0.444,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.556,
+        "bak_mos": 4.117,
+        "ovrl_mos": 3.298,
+        "p808_mos": 3.994,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c2eb7783b731:original": {
       "quality": {
@@ -4703,7 +6529,18 @@
       "language": "en",
       "language_confidence": 0.981,
       "text_is_english": true,
-      "text_english_ratio": 0.375
+      "text_english_ratio": 0.375,
+      "bandwidth_hz": 11300.0,
+      "source_lufs": -17.4,
+      "dnsmos": {
+        "sig_mos": 3.525,
+        "bak_mos": 3.89,
+        "ovrl_mos": 3.129,
+        "p808_mos": 3.959,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:3a0fd613a3db:enhanced": {
       "quality": {
@@ -4731,7 +6568,18 @@
       "language": "en",
       "language_confidence": 0.694,
       "text_is_english": true,
-      "text_english_ratio": 0.25
+      "text_english_ratio": 0.25,
+      "bandwidth_hz": 15700.0,
+      "source_lufs": -21.73,
+      "dnsmos": {
+        "sig_mos": 1.987,
+        "bak_mos": 3.519,
+        "ovrl_mos": 1.817,
+        "p808_mos": 2.934,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4ad437fe9833:original": {
       "quality": {
@@ -4759,7 +6607,18 @@
       "language": "es",
       "language_confidence": 0.987,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 11500.0,
+      "source_lufs": -22.91,
+      "dnsmos": {
+        "sig_mos": 3.434,
+        "bak_mos": 4.093,
+        "ovrl_mos": 3.181,
+        "p808_mos": 3.963,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:92b3b79f287f:enhanced": {
       "quality": {
@@ -4787,7 +6646,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.48
+      "text_english_ratio": 0.48,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -22.62,
+      "dnsmos": {
+        "sig_mos": 3.48,
+        "bak_mos": 4.093,
+        "ovrl_mos": 3.23,
+        "p808_mos": 4.075,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:83f0b826a063:enhanced": {
       "quality": {
@@ -4815,7 +6685,18 @@
       "language": "en",
       "language_confidence": 0.994,
       "text_is_english": true,
-      "text_english_ratio": 0.294
+      "text_english_ratio": 0.294,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.44,
+      "dnsmos": {
+        "sig_mos": 3.269,
+        "bak_mos": 3.884,
+        "ovrl_mos": 2.922,
+        "p808_mos": 4.19,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a59a:enhanced": {
       "quality": {
@@ -4843,7 +6724,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.357
+      "text_english_ratio": 0.357,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.75,
+      "dnsmos": {
+        "sig_mos": 3.618,
+        "bak_mos": 4.158,
+        "ovrl_mos": 3.383,
+        "p808_mos": 4.128,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a6f9:enhanced": {
       "quality": {
@@ -4871,7 +6763,18 @@
       "language": "en",
       "language_confidence": 0.908,
       "text_is_english": true,
-      "text_english_ratio": 0.481
+      "text_english_ratio": 0.481,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.5,
+        "bak_mos": 3.996,
+        "ovrl_mos": 3.195,
+        "p808_mos": 4.105,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a96a:enhanced": {
       "quality": {
@@ -4899,7 +6802,18 @@
       "language": "es",
       "language_confidence": 0.995,
       "text_is_english": false,
-      "text_english_ratio": 0.037
+      "text_english_ratio": 0.037,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.547,
+        "bak_mos": 4.101,
+        "ovrl_mos": 3.289,
+        "p808_mos": 4.119,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:85e8cd7508d4:original": {
       "quality": {
@@ -4927,7 +6841,18 @@
       "language": "en",
       "language_confidence": 0.337,
       "text_is_english": true,
-      "text_english_ratio": 0.409
+      "text_english_ratio": 0.409,
+      "bandwidth_hz": 11700.0,
+      "source_lufs": -24.06,
+      "dnsmos": {
+        "sig_mos": 3.64,
+        "bak_mos": 4.186,
+        "ovrl_mos": 3.395,
+        "p808_mos": 3.802,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:1490cae4d466:enhanced": {
       "quality": {
@@ -4955,7 +6880,18 @@
       "language": "tl",
       "language_confidence": 0.441,
       "text_is_english": true,
-      "text_english_ratio": 0.231
+      "text_english_ratio": 0.231,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.84,
+      "dnsmos": {
+        "sig_mos": 3.289,
+        "bak_mos": 4.189,
+        "ovrl_mos": 3.079,
+        "p808_mos": 3.835,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:ec407c43f42e:enhanced": {
       "quality": {
@@ -4983,7 +6919,18 @@
       "language": "ru",
       "language_confidence": 0.898,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.11,
+      "dnsmos": {
+        "sig_mos": 3.617,
+        "bak_mos": 4.109,
+        "ovrl_mos": 3.355,
+        "p808_mos": 4.123,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8bd04395c81b:enhanced": {
       "quality": {
@@ -5011,7 +6958,18 @@
       "language": "en",
       "language_confidence": 0.92,
       "text_is_english": true,
-      "text_english_ratio": 0.462
+      "text_english_ratio": 0.462,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.566,
+        "bak_mos": 4.18,
+        "ovrl_mos": 3.343,
+        "p808_mos": 4.046,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e1e1b2a4a2b9:enhanced": {
       "quality": {
@@ -5039,7 +6997,18 @@
       "language": "en",
       "language_confidence": 0.985,
       "text_is_english": true,
-      "text_english_ratio": 0.48
+      "text_english_ratio": 0.48,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.526,
+        "bak_mos": 4.114,
+        "ovrl_mos": 3.285,
+        "p808_mos": 4.082,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bbe4:enhanced": {
       "quality": {
@@ -5067,7 +7036,18 @@
       "language": "en",
       "language_confidence": 0.761,
       "text_is_english": true,
-      "text_english_ratio": 0.429
+      "text_english_ratio": 0.429,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.389,
+        "bak_mos": 3.734,
+        "ovrl_mos": 2.959,
+        "p808_mos": 4.149,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bc98:enhanced": {
       "quality": {
@@ -5095,7 +7075,18 @@
       "language": "en",
       "language_confidence": 0.972,
       "text_is_english": true,
-      "text_english_ratio": 0.227
+      "text_english_ratio": 0.227,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.48,
+      "dnsmos": {
+        "sig_mos": 3.672,
+        "bak_mos": 4.145,
+        "ovrl_mos": 3.415,
+        "p808_mos": 4.065,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e553fa83a6fb:enhanced": {
       "quality": {
@@ -5123,7 +7114,18 @@
       "language": "en",
       "language_confidence": 0.996,
       "text_is_english": true,
-      "text_english_ratio": 0.318
+      "text_english_ratio": 0.318,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.368,
+        "bak_mos": 4.13,
+        "ovrl_mos": 3.148,
+        "p808_mos": 3.643,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9f40014a52d6:enhanced": {
       "quality": {
@@ -5151,7 +7153,18 @@
       "language": "en",
       "language_confidence": 0.956,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -22.94,
+      "dnsmos": {
+        "sig_mos": 2.017,
+        "bak_mos": 2.653,
+        "ovrl_mos": 1.73,
+        "p808_mos": 3.653,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c0a0:enhanced": {
       "quality": {
@@ -5179,7 +7192,18 @@
       "language": "en",
       "language_confidence": 0.808,
       "text_is_english": true,
-      "text_english_ratio": 0.412
+      "text_english_ratio": 0.412,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.566,
+        "bak_mos": 4.19,
+        "ovrl_mos": 3.338,
+        "p808_mos": 3.966,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8f0c51872271:enhanced": {
       "quality": {
@@ -5207,7 +7231,18 @@
       "language": "pl",
       "language_confidence": 0.453,
       "text_is_english": false,
-      "text_english_ratio": 0.043
+      "text_english_ratio": 0.043,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.724,
+        "bak_mos": 4.219,
+        "ovrl_mos": 3.535,
+        "p808_mos": 4.363,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d4a9:enhanced": {
       "quality": {
@@ -5235,7 +7270,18 @@
       "language": "en",
       "language_confidence": 0.912,
       "text_is_english": true,
-      "text_english_ratio": 0.318
+      "text_english_ratio": 0.318,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.81,
+      "dnsmos": {
+        "sig_mos": 3.469,
+        "bak_mos": 4.02,
+        "ovrl_mos": 3.197,
+        "p808_mos": 3.743,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:dce6:enhanced": {
       "quality": {
@@ -5263,7 +7309,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -22.0,
+      "dnsmos": {
+        "sig_mos": 3.58,
+        "bak_mos": 4.132,
+        "ovrl_mos": 3.315,
+        "p808_mos": 4.196,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:849882f59bc7:enhanced": {
       "quality": {
@@ -5291,7 +7348,18 @@
       "language": "en",
       "language_confidence": 0.999,
       "text_is_english": true,
-      "text_english_ratio": 0.469
+      "text_english_ratio": 0.469,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.698,
+        "bak_mos": 4.176,
+        "ovrl_mos": 3.505,
+        "p808_mos": 4.149,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e819:enhanced": {
       "quality": {
@@ -5319,7 +7387,18 @@
       "language": "en",
       "language_confidence": 0.489,
       "text_is_english": true,
-      "text_english_ratio": 0.312
+      "text_english_ratio": 0.312,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.6,
+      "dnsmos": {
+        "sig_mos": 3.407,
+        "bak_mos": 4.122,
+        "ovrl_mos": 3.178,
+        "p808_mos": 3.828,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:edd4:enhanced": {
       "quality": {
@@ -5347,7 +7426,18 @@
       "language": "en",
       "language_confidence": 0.984,
       "text_is_english": true,
-      "text_english_ratio": 0.529
+      "text_english_ratio": 0.529,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.523,
+        "bak_mos": 4.164,
+        "ovrl_mos": 3.308,
+        "p808_mos": 4.155,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:efeb:enhanced": {
       "quality": {
@@ -5375,7 +7465,18 @@
       "language": "en",
       "language_confidence": 0.973,
       "text_is_english": true,
-      "text_english_ratio": 0.417
+      "text_english_ratio": 0.417,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.41,
+      "dnsmos": {
+        "sig_mos": 3.603,
+        "bak_mos": 4.033,
+        "ovrl_mos": 3.325,
+        "p808_mos": 4.228,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:18fd3e1fae1a:enhanced": {
       "quality": {
@@ -5403,7 +7504,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.389
+      "text_english_ratio": 0.389,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.658,
+        "bak_mos": 4.105,
+        "ovrl_mos": 3.387,
+        "p808_mos": 4.049,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f8830f6fd105:enhanced": {
       "quality": {
@@ -5431,7 +7543,18 @@
       "language": "tl",
       "language_confidence": 0.463,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.482,
+        "bak_mos": 4.171,
+        "ovrl_mos": 3.241,
+        "p808_mos": 3.765,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f179:enhanced": {
       "quality": {
@@ -5459,7 +7582,18 @@
       "language": "en",
       "language_confidence": 0.744,
       "text_is_english": false,
-      "text_english_ratio": 0.083
+      "text_english_ratio": 0.083,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.334,
+        "bak_mos": 3.957,
+        "ovrl_mos": 3.011,
+        "p808_mos": 3.913,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f9cf:enhanced": {
       "quality": {
@@ -5487,7 +7621,18 @@
       "language": "en",
       "language_confidence": 0.958,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.12,
+      "dnsmos": {
+        "sig_mos": 2.919,
+        "bak_mos": 3.445,
+        "ovrl_mos": 2.481,
+        "p808_mos": 3.84,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:fa52:enhanced": {
       "quality": {
@@ -5515,7 +7660,18 @@
       "language": "en",
       "language_confidence": 0.864,
       "text_is_english": true,
-      "text_english_ratio": 0.235
+      "text_english_ratio": 0.235,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.421,
+        "bak_mos": 4.047,
+        "ovrl_mos": 3.178,
+        "p808_mos": 3.969,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:fc96:enhanced": {
       "quality": {
@@ -5543,7 +7699,18 @@
       "language": "en",
       "language_confidence": 0.987,
       "text_is_english": true,
-      "text_english_ratio": 0.407
+      "text_english_ratio": 0.407,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.552,
+        "bak_mos": 3.997,
+        "ovrl_mos": 3.271,
+        "p808_mos": 4.008,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bfae0873f754:enhanced": {
       "quality": {
@@ -5571,7 +7738,18 @@
       "language": "en",
       "language_confidence": 0.979,
       "text_is_english": true,
-      "text_english_ratio": 0.45
+      "text_english_ratio": 0.45,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.21,
+      "dnsmos": {
+        "sig_mos": 3.657,
+        "bak_mos": 4.117,
+        "ovrl_mos": 3.39,
+        "p808_mos": 4.082,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:a1b2fb82594e:enhanced": {
       "quality": {
@@ -5599,7 +7777,18 @@
       "language": "en",
       "language_confidence": 0.931,
       "text_is_english": true,
-      "text_english_ratio": 0.318
+      "text_english_ratio": 0.318,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -22.26,
+      "dnsmos": {
+        "sig_mos": 3.75,
+        "bak_mos": 4.211,
+        "ovrl_mos": 3.535,
+        "p808_mos": 4.282,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4e7b73ad0db7:enhanced": {
       "quality": {
@@ -5627,7 +7816,18 @@
       "language": "en",
       "language_confidence": 0.847,
       "text_is_english": true,
-      "text_english_ratio": 0.308
+      "text_english_ratio": 0.308,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.538,
+        "bak_mos": 4.105,
+        "ovrl_mos": 3.27,
+        "p808_mos": 4.07,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:597137a42f17:enhanced": {
       "quality": {
@@ -5655,7 +7855,18 @@
       "language": "es",
       "language_confidence": 0.37,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.62,
+        "bak_mos": 4.22,
+        "ovrl_mos": 3.426,
+        "p808_mos": 4.197,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:b547fc40f358:enhanced": {
       "quality": {
@@ -5683,7 +7894,18 @@
       "language": "es",
       "language_confidence": 0.595,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.566,
+        "bak_mos": 4.143,
+        "ovrl_mos": 3.317,
+        "p808_mos": 4.224,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:2172c7d0b791:enhanced": {
       "quality": {
@@ -5711,7 +7933,18 @@
       "language": "en",
       "language_confidence": 0.811,
       "text_is_english": true,
-      "text_english_ratio": 0.261
+      "text_english_ratio": 0.261,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.527,
+        "bak_mos": 4.192,
+        "ovrl_mos": 3.305,
+        "p808_mos": 4.175,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:8ac5dde9e64f:enhanced": {
       "quality": {
@@ -5739,7 +7972,18 @@
       "language": "en",
       "language_confidence": 0.793,
       "text_is_english": true,
-      "text_english_ratio": 0.6
+      "text_english_ratio": 0.6,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.36,
+      "dnsmos": {
+        "sig_mos": 3.732,
+        "bak_mos": 4.219,
+        "ovrl_mos": 3.525,
+        "p808_mos": 4.123,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:c78a8eb8ba5d:enhanced": {
       "quality": {
@@ -5767,7 +8011,18 @@
       "language": "en",
       "language_confidence": 0.99,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.674,
+        "bak_mos": 4.031,
+        "ovrl_mos": 3.358,
+        "p808_mos": 3.986,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d9e8dea18a11:original": {
       "quality": {
@@ -5795,7 +8050,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.346
+      "text_english_ratio": 0.346,
+      "bandwidth_hz": 10700.0,
+      "source_lufs": -24.22,
+      "dnsmos": {
+        "sig_mos": 3.511,
+        "bak_mos": 4.029,
+        "ovrl_mos": 3.223,
+        "p808_mos": 4.088,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e8357cde4027:original": {
       "quality": {
@@ -5823,7 +8089,18 @@
       "language": "en",
       "language_confidence": 0.992,
       "text_is_english": true,
-      "text_english_ratio": 0.28
+      "text_english_ratio": 0.28,
+      "bandwidth_hz": 10700.0,
+      "source_lufs": -22.38,
+      "dnsmos": {
+        "sig_mos": 3.579,
+        "bak_mos": 4.123,
+        "ovrl_mos": 3.341,
+        "p808_mos": 4.114,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:01c090f06631:enhanced": {
       "quality": {
@@ -5851,7 +8128,18 @@
       "language": "en",
       "language_confidence": 0.849,
       "text_is_english": true,
-      "text_english_ratio": 0.542
+      "text_english_ratio": 0.542,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.7,
+      "dnsmos": {
+        "sig_mos": 3.685,
+        "bak_mos": 4.159,
+        "ovrl_mos": 3.451,
+        "p808_mos": 4.058,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:daf35ab8d04b:enhanced": {
       "quality": {
@@ -5879,7 +8167,18 @@
       "language": "en",
       "language_confidence": 0.978,
       "text_is_english": true,
-      "text_english_ratio": 0.364
+      "text_english_ratio": 0.364,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.585,
+        "bak_mos": 4.188,
+        "ovrl_mos": 3.389,
+        "p808_mos": 4.103,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:80e3190f72c1:enhanced": {
       "quality": {
@@ -5907,7 +8206,18 @@
       "language": "en",
       "language_confidence": 0.993,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.27,
+      "dnsmos": {
+        "sig_mos": 3.346,
+        "bak_mos": 3.991,
+        "ovrl_mos": 3.048,
+        "p808_mos": 3.931,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:d0673c2d2ea1:enhanced": {
       "quality": {
@@ -5935,7 +8245,18 @@
       "language": "en",
       "language_confidence": 0.783,
       "text_is_english": true,
-      "text_english_ratio": 0.357
+      "text_english_ratio": 0.357,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.522,
+        "bak_mos": 4.232,
+        "ovrl_mos": 3.316,
+        "p808_mos": 3.895,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9bfc4980f864:enhanced": {
       "quality": {
@@ -5963,7 +8284,18 @@
       "language": "en",
       "language_confidence": 0.891,
       "text_is_english": true,
-      "text_english_ratio": 0.2
+      "text_english_ratio": 0.2,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.572,
+        "bak_mos": 4.187,
+        "ovrl_mos": 3.356,
+        "p808_mos": 4.195,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:cbda40d2f01a:enhanced": {
       "quality": {
@@ -5991,7 +8323,18 @@
       "language": "en",
       "language_confidence": 0.921,
       "text_is_english": true,
-      "text_english_ratio": 0.438
+      "text_english_ratio": 0.438,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.532,
+        "bak_mos": 4.096,
+        "ovrl_mos": 3.286,
+        "p808_mos": 3.962,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:e9322075a243:enhanced": {
       "quality": {
@@ -6019,7 +8362,18 @@
       "language": "en",
       "language_confidence": 0.463,
       "text_is_english": true,
-      "text_english_ratio": 0.333
+      "text_english_ratio": 0.333,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.662,
+        "bak_mos": 4.226,
+        "ovrl_mos": 3.455,
+        "p808_mos": 4.188,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:bef8baaa345d:enhanced": {
       "quality": {
@@ -6075,7 +8429,18 @@
       "language": "en",
       "language_confidence": 0.993,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.22,
+      "dnsmos": {
+        "sig_mos": 3.658,
+        "bak_mos": 4.213,
+        "ovrl_mos": 3.475,
+        "p808_mos": 4.197,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:78ee838cc84f:enhanced": {
       "quality": {
@@ -6103,7 +8468,18 @@
       "language": "en",
       "language_confidence": 0.982,
       "text_is_english": true,
-      "text_english_ratio": 0.357
+      "text_english_ratio": 0.357,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.659,
+        "bak_mos": 4.128,
+        "ovrl_mos": 3.428,
+        "p808_mos": 4.211,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:5d50b03ef9e9:enhanced": {
       "quality": {
@@ -6131,7 +8507,18 @@
       "language": "en",
       "language_confidence": 0.857,
       "text_is_english": true,
-      "text_english_ratio": 0.2
+      "text_english_ratio": 0.2,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.533,
+        "bak_mos": 4.193,
+        "ovrl_mos": 3.326,
+        "p808_mos": 3.97,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0f08d3781a6c:enhanced": {
       "quality": {
@@ -6159,7 +8546,18 @@
       "language": "en",
       "language_confidence": 0.946,
       "text_is_english": true,
-      "text_english_ratio": 0.571
+      "text_english_ratio": 0.571,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.62,
+      "dnsmos": {
+        "sig_mos": 3.485,
+        "bak_mos": 4.098,
+        "ovrl_mos": 3.196,
+        "p808_mos": 3.67,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:81f1b512956b:enhanced": {
       "quality": {
@@ -6187,7 +8585,18 @@
       "language": "en",
       "language_confidence": 0.978,
       "text_is_english": true,
-      "text_english_ratio": 0.4
+      "text_english_ratio": 0.4,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -21.34,
+      "dnsmos": {
+        "sig_mos": 3.524,
+        "bak_mos": 3.983,
+        "ovrl_mos": 3.194,
+        "p808_mos": 4.159,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f5045237477c:enhanced": {
       "quality": {
@@ -6215,7 +8624,18 @@
       "language": "en",
       "language_confidence": 0.995,
       "text_is_english": true,
-      "text_english_ratio": 0.267
+      "text_english_ratio": 0.267,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.89,
+      "dnsmos": {
+        "sig_mos": 3.638,
+        "bak_mos": 4.151,
+        "ovrl_mos": 3.419,
+        "p808_mos": 4.005,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:072edba3013b:enhanced": {
       "quality": {
@@ -6243,7 +8663,18 @@
       "language": "en",
       "language_confidence": 0.933,
       "text_is_english": true,
-      "text_english_ratio": 0.571
+      "text_english_ratio": 0.571,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.042,
+        "bak_mos": 4.043,
+        "ovrl_mos": 2.804,
+        "p808_mos": 3.976,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:258230177f75:enhanced": {
       "quality": {
@@ -6271,7 +8702,18 @@
       "language": "en",
       "language_confidence": 0.987,
       "text_is_english": true,
-      "text_english_ratio": 0.429
+      "text_english_ratio": 0.429,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.56,
+      "dnsmos": {
+        "sig_mos": 3.601,
+        "bak_mos": 4.135,
+        "ovrl_mos": 3.343,
+        "p808_mos": 4.21,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:0ce512a0a6f4:enhanced": {
       "quality": {
@@ -6299,7 +8741,18 @@
       "language": "en",
       "language_confidence": 0.675,
       "text_is_english": true,
-      "text_english_ratio": 0.462
+      "text_english_ratio": 0.462,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -20.42,
+      "dnsmos": {
+        "sig_mos": 3.779,
+        "bak_mos": 4.208,
+        "ovrl_mos": 3.589,
+        "p808_mos": 4.126,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:f047b651d8c5:enhanced": {
       "quality": {
@@ -6327,7 +8780,18 @@
       "language": "en",
       "language_confidence": 0.9,
       "text_is_english": true,
-      "text_english_ratio": 0.476
+      "text_english_ratio": 0.476,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.664,
+        "bak_mos": 4.237,
+        "ovrl_mos": 3.474,
+        "p808_mos": 3.98,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:4ef933294e23:enhanced": {
       "quality": {
@@ -6355,7 +8819,18 @@
       "language": "en",
       "language_confidence": 0.377,
       "text_is_english": true,
-      "text_english_ratio": 0.5
+      "text_english_ratio": 0.5,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.06,
+      "dnsmos": {
+        "sig_mos": 3.001,
+        "bak_mos": 3.912,
+        "ovrl_mos": 2.705,
+        "p808_mos": 3.633,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     },
     "unmute-donations:9aec56c177a9:enhanced": {
       "quality": {
@@ -6383,7 +8858,18 @@
       "language": "es",
       "language_confidence": 0.982,
       "text_is_english": false,
-      "text_english_ratio": 0.0
+      "text_english_ratio": 0.0,
+      "bandwidth_hz": 15900.0,
+      "source_lufs": -19.42,
+      "dnsmos": {
+        "sig_mos": 3.547,
+        "bak_mos": 4.165,
+        "ovrl_mos": 3.318,
+        "p808_mos": 3.95,
+        "model": "speechmos-dnsmos-p835",
+        "c50_db": null
+      },
+      "would_pump": false
     }
   }
 }

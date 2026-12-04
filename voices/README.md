@@ -101,6 +101,23 @@ The script:
 
 Git LFS already tracks `*.wav` and `*.m4a`. `backend_modal/` is gitignored for the Hugging Face Space, so reference WAVs should live in tracked `voices/references/` and be copied or merged into the Modal mount at deploy time (`backend_modal/voices/` remains the local override for voices that were never committed, including the existing 60 s set).
 
+## Loudness and quality gates
+
+New consented voices are normalized and checked before they are added:
+
+| Check | Tool | Threshold |
+| --- | --- | --- |
+| Integrated loudness | ffmpeg `loudnorm` two-pass + `ebur128` | **-20 LUFS** (validator tolerance ±1 LU; same target as the Voice Library Aggregator) |
+| True peak | ffmpeg `ebur128=peak=true` | **≤ −1.5 dBTP**. Processing targets −2.0 dBTP so AAC previews keep headroom. |
+| Noise-floor pumping | required gain to −20 LUFS | Reject if boost > 15 dB, or > 12 dB when DNSMOS BAK < 3.2 / SNR is weak. Do not over-amplify a quiet noisy clip. |
+| Speech quality | Microsoft **DNSMOS P.835** (`speechmos`, SIG / BAK / OVRL, 1–5) | SIG ≥ 3.0, BAK ≥ 3.0, OVRL ≥ 3.0 |
+| Effective bandwidth | 200 Hz-band spectrum vs 1–4 kHz peak (45 dB) | Reject if the high-frequency edge is **< 7 kHz** (narrowband / heavily low-passed) |
+| Clipping | sample ratio at full scale | Reject if clip fraction > 0.01 |
+| SNR | energy-split, only when a pause floor exists (`silence_frac` ≥ 0.08) | Reject if SNR < 8 dB |
+| Reverb / C50 | — | Not wired; no lightweight established C50 estimator is in the pipeline yet |
+
+`scripts/check_voice_levels.py` measures every file in `public/voices/` and `voices/references/` against the loudness/peak spec. **Legacy presets** (the original 17) are warnings only and are not rewritten. **New** voices fail the check if they are out of spec. Daily audits run this during the repo-audit conformance phase when voice assets are present.
+
 ## Hooking this into the daily audit routine
 
 The audit orchestrator should **not** harvest LibriVox/VCTK/LibriTTS "to expand the library." After a human has accepted a dry-run list (and tagged gender), a routine can run the `--apply` command on a `repo-reviewer/voices-batch-N` branch, run `python -m pytest tests`, and open a PR. Never merge, never push `main`, never force-push or delete. Coordinate with the Voice Library Aggregator so both bots do not ship overlapping or conflicting consent rules. If a donor asks to be removed, add their id to `denylist.json` and drop the files in a follow-up PR.

@@ -127,6 +127,11 @@ def test_prepare_writes_24k_mono(tmp_path: Path):
         assert wf.getframerate() == 24000
         assert wf.getsampwidth() == 2
     assert m4a.exists() and m4a.stat().st_size > 1000
+    from voice_loudness import measure_loudness
+    m = measure_loudness(wav)
+    assert m["in_spec"], m
+    prev = measure_loudness(m4a)
+    assert prev["true_peak_dbtp"] is not None and prev["true_peak_dbtp"] <= -1.5, prev
 
 
 def test_cli_dry_run_and_refuse_vctk(tmp_path: Path, capsys):
@@ -144,6 +149,7 @@ def test_cli_dry_run_and_refuse_vctk(tmp_path: Path, capsys):
         "--all-languages",
         "--no-whisper",
         "--no-accent",
+        "--no-dnsmos",
         "--analysis-cache", str(tmp_path / "cache.json"),
     ])
     assert rc == 0
@@ -278,6 +284,7 @@ def test_english_filter_and_quality(tmp_path: Path):
         lang_detector=fake_lang,
         use_whisper=False,
         use_accent=False,
+        use_dnsmos=False,
     )
     ids = {r["raw_id"] for r in kept}
     assert "0a67" in ids
@@ -294,6 +301,7 @@ def test_english_filter_and_quality(tmp_path: Path):
         lang_detector=fake_lang,
         use_whisper=False,
         use_accent=False,
+        use_dnsmos=False,
     )
     assert stats2["cached"] >= 3
     assert {r["raw_id"] for r in kept2} == ids
@@ -440,3 +448,60 @@ def test_prepare_keeps_audio_after_mid_pause(tmp_path: Path):
     result = av.prepare_reference_and_preview(src, dest, preview)
     assert result["duration"] >= 8.0
     assert dest.exists() and dest.stat().st_size > 1000
+
+
+def test_quality_gate_reasons_thresholds():
+    from voice_analyze import quality_gate_reasons
+    ok = {
+        "quality": {"ok": True, "clip_frac": 0.0, "snr_db": 20, "reason": ""},
+        "bandwidth_hz": 9000,
+        "dnsmos": {"sig_mos": 3.4, "bak_mos": 4.0, "ovrl_mos": 3.2},
+        "would_pump": False,
+    }
+    assert quality_gate_reasons(ok, require_dnsmos=True) == []
+    bad_mos = dict(ok, dnsmos={"sig_mos": 3.4, "bak_mos": 4.0, "ovrl_mos": 2.7})
+    assert "dnsmos_ovrl" in quality_gate_reasons(bad_mos, require_dnsmos=True)
+    narrow = dict(ok, bandwidth_hz=4000)
+    assert "narrow_bandwidth" in quality_gate_reasons(narrow, require_dnsmos=True)
+    pump = dict(ok, would_pump=True)
+    assert "loudness_pumping" in quality_gate_reasons(pump, require_dnsmos=True)
+    missing = dict(ok)
+    missing.pop("dnsmos")
+    assert "dnsmos_missing" in quality_gate_reasons(missing, require_dnsmos=True)
+    assert quality_gate_reasons(missing, require_dnsmos=False) == []
+    assert quality_gate_reasons(bad_mos, require_dnsmos=False, strict=False) == []
+
+
+def test_would_pump_rejects_large_boosts():
+    from voice_loudness import would_pump
+    assert not would_pump(-27.0, bak_mos=4.0, snr_db=25)
+    assert would_pump(-36.0, bak_mos=4.5, snr_db=30)
+    assert would_pump(-33.0, bak_mos=2.8)
+    assert would_pump(-33.0)
+    assert not would_pump(-33.0, bak_mos=3.5, snr_db=25)
+
+
+def test_check_voice_levels_warns_legacy_fails_new(tmp_path: Path):
+    import check_voice_levels as chk
+    from voice_loudness import loudnorm_two_pass
+
+    root = tmp_path / "repo"
+    previews = root / "public" / "voices"
+    refs = root / "voices" / "references"
+    previews.mkdir(parents=True)
+    refs.mkdir(parents=True)
+    write_sine_wav(previews / "Josh.wav", seconds=10.0, amp=20000)
+    src = write_sine_wav(tmp_path / "src.wav", seconds=10.0, amp=8000)
+    loudnorm_two_pass(src, refs / "Harbor.wav")
+    report = chk.run(root)
+    by_name = {r["name"]: r for r in report["results"]}
+    assert by_name["Josh"]["legacy"] is True
+    assert by_name["Josh"]["status"] == "warn"
+    assert by_name["Harbor"]["legacy"] is False
+    assert by_name["Harbor"]["status"] == "ok"
+    assert report["ok"] is True
+    write_sine_wav(refs / "Piedmont.wav", seconds=10.0, amp=20000)
+    report2 = chk.run(root)
+    assert report2["ok"] is False
+    statuses = {r["name"]: r["status"] for r in report2["results"]}
+    assert statuses["Piedmont"] == "fail"

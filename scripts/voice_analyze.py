@@ -13,9 +13,19 @@ import wave
 from pathlib import Path
 from typing import Callable
 
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 LANG_MIN_CONF = 0.75
 DEFAULT_WHISPER_MODEL = "base"
+
+# Microsoft DNSMOS P.835 (SIG/BAK/OVRL) and bandwidth / pumping gates.
+# MOS scale is 1-5; 3.0 is the conventional "fair or better" line.
+DNSMOS_SIG_MIN = 3.0
+DNSMOS_BAK_MIN = 3.0
+DNSMOS_OVRL_MIN = 3.0
+MIN_BANDWIDTH_HZ = 7000
+CLIP_FRAC_MAX = 0.01
+# BAK must be at least this high when a >12 dB boost would be required.
+PUMP_BAK_MIN = 3.2
 
 # CommonAccent-style labels we may emit; unknown stays "unspecified".
 AGE_BANDS = ("youth", "adult", "older")
@@ -378,15 +388,161 @@ def text_looks_english(text: str) -> tuple[bool, float]:
     return (hits >= 3 or ratio >= 0.15), round(ratio, 3)
 
 
+
+def effective_bandwidth_hz(samples: list[int], sr: int, rel_db: float = 45.0, bin_hz: float = 200.0) -> float:
+    """Highest 200 Hz band still within rel_db of the 1-4 kHz peak.
+
+    Speech energy lives mostly below 4 kHz, so a cumulative-energy cutoff is
+    the wrong test. A sharp stop below ~7 kHz usually means a narrowband or
+    heavily low-passed recording (for example an 8 or 16 kHz source).
+    """
+    import numpy as np
+    x = np.asarray(samples, dtype=np.float64)
+    if x.size < sr // 2:
+        return 0.0
+    x = x - x.mean()
+    n = x.size
+    spec = np.abs(np.fft.rfft(x * np.hanning(n))) ** 2
+    freqs = np.fft.rfftfreq(n, 1.0 / sr)
+    edges = np.arange(0.0, sr / 2.0 + bin_hz, bin_hz)
+    band_f, band_p = [], []
+    for a, b in zip(edges[:-1], edges[1:]):
+        mask = (freqs >= a) & (freqs < b)
+        if not mask.any():
+            continue
+        band_f.append((a + b) / 2.0)
+        band_p.append(float(spec[mask].mean()))
+    if not band_p:
+        return 0.0
+    band_f = np.asarray(band_f)
+    band_p = np.asarray(band_p)
+    mid = (band_f >= 1000) & (band_f <= 4000)
+    ref = float(band_p[mid].max()) if mid.any() else float(band_p.max())
+    floor = ref * 10 ** (-rel_db / 10.0)
+    ok = np.where(band_p >= floor)[0]
+    return float(band_f[ok[-1]]) if len(ok) else 0.0
+
+
+def _to_float_mono_16k(path: Path, samples: list[int] | None = None, sr: int | None = None):
+    import numpy as np
+    from math import gcd
+    from scipy.signal import resample_poly
+    if samples is None or sr is None:
+        sr, samples = read_wav_mono_16(path)
+    x = np.asarray(samples, dtype=np.float64) / 32768.0
+    if sr != 16000:
+        g = gcd(int(sr), 16000)
+        x = resample_poly(x, 16000 // g, int(sr) // g)
+    return np.clip(x.astype(np.float32), -1.0, 1.0)
+
+
+def detect_dnsmos(path: Path, samples: list[int] | None = None, sr: int | None = None) -> dict | None:
+    """Microsoft DNSMOS P.835 via the official speechmos package. None if unavailable."""
+    try:
+        from speechmos import dnsmos
+    except Exception:
+        return None
+    audio = _to_float_mono_16k(path, samples, sr)
+    result = dnsmos.run(audio, 16000, return_df=False)
+    return {
+        "sig_mos": round(float(result["sig_mos"]), 3),
+        "bak_mos": round(float(result["bak_mos"]), 3),
+        "ovrl_mos": round(float(result["ovrl_mos"]), 3),
+        "p808_mos": round(float(result["p808_mos"]), 3),
+        "model": "speechmos-dnsmos-p835",
+        # C50 / reverb: no lightweight established estimator is wired in.
+        "c50_db": None,
+    }
+
+
+def measure_source_lufs(samples: list[int], sr: int) -> float | None:
+    try:
+        import numpy as np
+        import pyloudnorm as pyln
+    except Exception:
+        return None
+    x = np.asarray(samples, dtype=np.float64) / 32768.0
+    if x.size < int(sr * 0.5):
+        return None
+    try:
+        return round(float(pyln.Meter(sr).integrated_loudness(x)), 2)
+    except Exception:
+        return None
+
+
+def quality_gate_reasons(
+    traits: dict,
+    *,
+    require_dnsmos: bool = False,
+    strict: bool | None = None,
+) -> list[str]:
+    """Return fail reasons. Empty means pass.
+
+    Basic DSP failures always apply. Bandwidth, tighter clipping, DNSMOS, and
+    pumping checks apply when strict=True (the default for real add_voices runs).
+    Unit tests pass strict=False / --no-dnsmos so sine fixtures still work.
+    """
+    reasons: list[str] = []
+    quality = traits.get("quality") or {}
+    if not quality.get("ok", False):
+        reasons.append(quality.get("reason") or "low_quality")
+    if strict is None:
+        strict = require_dnsmos
+    if not strict:
+        return reasons
+    clip_frac = quality.get("clip_frac")
+    if clip_frac is not None and float(clip_frac) > CLIP_FRAC_MAX:
+        reasons.append("clipping")
+    bw = traits.get("bandwidth_hz")
+    if bw is not None and float(bw) < MIN_BANDWIDTH_HZ:
+        reasons.append("narrow_bandwidth")
+    mos = traits.get("dnsmos") or {}
+    if require_dnsmos and not mos:
+        reasons.append("dnsmos_missing")
+    if mos:
+        if mos.get("sig_mos") is not None and float(mos["sig_mos"]) < DNSMOS_SIG_MIN:
+            reasons.append("dnsmos_sig")
+        if mos.get("bak_mos") is not None and float(mos["bak_mos"]) < DNSMOS_BAK_MIN:
+            reasons.append("dnsmos_bak")
+        if mos.get("ovrl_mos") is not None and float(mos["ovrl_mos"]) < DNSMOS_OVRL_MIN:
+            reasons.append("dnsmos_ovrl")
+    if traits.get("would_pump"):
+        reasons.append("loudness_pumping")
+    return reasons
+
+
 def analyze_clip(
     path: Path,
     *,
     lang_detector: Callable[[Path], tuple] | None = None,
     use_whisper: bool = True,
     use_accent: bool = True,
+    use_dnsmos: bool = True,
     whisper_model: str = DEFAULT_WHISPER_MODEL,
 ) -> dict:
     traits = dsp_traits(path)
+    sr, samples = read_wav_mono_16(path)
+    traits["bandwidth_hz"] = round(effective_bandwidth_hz(samples, sr), 1)
+    lufs = measure_source_lufs(samples, sr)
+    if lufs is not None:
+        traits["source_lufs"] = lufs
+    traits["dnsmos"] = None
+    traits["would_pump"] = False
+    if use_dnsmos:
+        traits["dnsmos"] = detect_dnsmos(path, samples, sr)
+    bak = (traits.get("dnsmos") or {}).get("bak_mos")
+    snr = (traits.get("quality") or {}).get("snr_db")
+    if lufs is not None:
+        try:
+            from voice_loudness import would_pump
+        except ImportError:
+            from pathlib import Path as _P
+            import sys as _sys
+            _scripts = str(_P(__file__).resolve().parent)
+            if _scripts not in _sys.path:
+                _sys.path.insert(0, _scripts)
+            from voice_loudness import would_pump
+        traits["would_pump"] = bool(would_pump(lufs, bak_mos=bak, snr_db=snr, bak_min=PUMP_BAK_MIN))
     language, lang_conf, transcript = "und", 0.0, ""
     detector = lang_detector
     if detector is None and use_whisper:
@@ -433,9 +589,15 @@ def is_english(traits: dict, min_conf: float = LANG_MIN_CONF) -> bool:
     return False
 
 
-def is_usable(traits: dict, min_conf: float = LANG_MIN_CONF, english_only: bool = True) -> bool:
-    quality = traits.get("quality") or {}
-    if not quality.get("ok", False):
+def is_usable(
+    traits: dict,
+    min_conf: float = LANG_MIN_CONF,
+    english_only: bool = True,
+    *,
+    require_dnsmos: bool = False,
+    strict: bool | None = None,
+) -> bool:
+    if quality_gate_reasons(traits, require_dnsmos=require_dnsmos, strict=strict):
         return False
     if english_only and not is_english(traits, min_conf):
         return False
