@@ -1,0 +1,20 @@
+vibevoice-conference-generator
+Copyright (c) 2026 Josh Estrada (Josh-E-S). Licensed under the MIT License (see LICENSE).
+
+This project includes or downloads third-party material:
+
+1. VibeVoice model code — third_party/vibevoice/
+   Source:    https://github.com/vibevoice-community/VibeVoice
+   Commit:    21c35b47011738375d7818ce623b808dd587084a
+   Copyright: (c) 2025 Microsoft
+   License:   MIT (third_party/vibevoice/LICENSE). Included unmodified.
+
+2. VibeVoice model weights (downloaded at Modal image build time, not stored in this repository)
+   microsoft/VibeVoice-1.5B  revision c00898d257e6b46004e3e2866a47534085fb685a  (MIT)
+   vibevoice/VibeVoice-7B    revision 505114ae6ad17be74df98e6939707434ec49c187  (MIT)
+
+3. Qwen2.5 tokenizer files (downloaded at Modal image build time; weights are not downloaded)
+   Qwen/Qwen2.5-1.5B  revision 8faed761d45a263340a0528343f099c05c9a4323  (Apache-2.0)
+   Qwen/Qwen2.5-7B    revision d149729398750b98c0af14eb82c78cfe92750796  (Apache-2.0)
+
+Other Python dependencies are installed from PyPI under their own licenses.
