@@ -6,7 +6,8 @@ import os
 import re
 import time
 import threading
-from datetime import datetime
+from datetime import datetime, timezone
+from pathlib import Path
 import hashlib
 import json
 import pickle
@@ -31,9 +32,12 @@ if SCALING_PROFILE not in SCALING_PROFILES:
     raise SystemExit(f"VIBEVOICE_PROFILE must be one of {sorted(SCALING_PROFILES)}, got {SCALING_PROFILE!r}")
 print(f"Deploying with scaling profile '{SCALING_PROFILE}': {SCALING_PROFILES[SCALING_PROFILE]}")
 
-MODEL_PATHS = {
-    "VibeVoice-1.5B": "microsoft/VibeVoice-1.5B",
-    "VibeVoice-7B": "vibevoice/VibeVoice-7B",
+# Every Hugging Face download is pinned to a commit so image builds are
+# reproducible. Both VibeVoice checkpoints are unchanged since 2025-09 (1.5B)
+# and 2026-01 (7B); only README commits have landed on main since.
+MODEL_PATHS = {  # name -> (repo, revision)
+    "VibeVoice-1.5B": ("microsoft/VibeVoice-1.5B", "c00898d257e6b46004e3e2866a47534085fb685a"),
+    "VibeVoice-7B": ("vibevoice/VibeVoice-7B", "505114ae6ad17be74df98e6939707434ec49c187"),
 }
 
 
@@ -41,25 +45,54 @@ MODEL_PATHS = {
 # checkpoint's preprocessor_config.json ("language_model_pretrained_name"), so
 # those must ship in the image too (2026-09-12: the first bake missed them and
 # the deploy crash-looped on "Can't load tokenizer for 'Qwen/Qwen2.5-1.5B'").
-TOKENIZER_REPOS = ["Qwen/Qwen2.5-1.5B", "Qwen/Qwen2.5-7B"]
+TOKENIZER_REPOS = {  # repo -> revision
+    "Qwen/Qwen2.5-1.5B": "8faed761d45a263340a0528343f099c05c9a4323",
+    "Qwen/Qwen2.5-7B": "d149729398750b98c0af14eb82c78cfe92750796",
+}
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+VOICE_EXTS = (".wav", ".mp3", ".flac", ".ogg", ".m4a", ".aac")
+
+# Deploy-time guard. This module is re-imported inside the container, where
+# backend_modal/ and third_party/ do not exist, so only check when local.
+if modal.is_local():
+    if not (REPO_ROOT / "third_party/vibevoice/vibevoice/modular").is_dir():
+        raise SystemExit(
+            "Missing third_party/vibevoice/vibevoice/modular — the vendored VibeVoice "
+            "model code is not checked out. Restore third_party/ and deploy from the repo root."
+        )
+    _voices = REPO_ROOT / "backend_modal/voices"
+    if not (_voices.is_dir() and any(f.suffix.lower() in VOICE_EXTS for f in _voices.iterdir())):
+        raise SystemExit(
+            "No reference voice recordings in backend_modal/voices/. They are private "
+            "assets kept out of git: copy the preset recordings (e.g. Josh.wav) there "
+            "before `modal deploy`. See backend_modal/voices/README.md."
+        )
 
 
 def _bake_weights():
     """Image build step: pull both checkpoints and their tokenizers into HF_HOME
     so nothing is fetched from the Hub at container start."""
     from huggingface_hub import snapshot_download
-    for repo in MODEL_PATHS.values():
-        print(f"Baking {repo} into image ...")
-        snapshot_download(repo)
-    for repo in TOKENIZER_REPOS:
-        print(f"Baking tokenizer files from {repo} into image ...")
+    from huggingface_hub.constants import HF_HUB_CACHE
+    for repo, revision in MODEL_PATHS.values():
+        print(f"Baking {repo}@{revision[:8]} into image ...")
+        snapshot_download(repo, revision=revision)
+    for repo, revision in TOKENIZER_REPOS.items():
+        print(f"Baking tokenizer files from {repo}@{revision[:8]} into image ...")
         # json/txt only: tokenizer.json, vocab.json, merges.txt, configs — not the LLM weights
-        snapshot_download(repo, allow_patterns=["*.json", "*.txt"])
+        snapshot_download(repo, revision=revision, allow_patterns=["*.json", "*.txt"])
+        # The processor later loads this repo by bare name (branch "main"); point
+        # main at the pinned snapshot so that lookup resolves to it.
+        refs = os.path.join(HF_HUB_CACHE, "models--" + repo.replace("/", "--"), "refs")
+        os.makedirs(refs, exist_ok=True)
+        with open(os.path.join(refs, "main"), "w") as f:
+            f.write(revision)
 
 
 # Define the Modal Stub
 image = (
-    modal.Image.debian_slim(python_version="3.10")
+    modal.Image.debian_slim(python_version="3.12")
     .pip_install(
         "torch",
         "accelerate==1.6.0",
@@ -74,14 +107,6 @@ image = (
         "librosa",
         "pydub",
     )
-    .run_commands(
-        "mkdir -p /root/vibevoice",
-        "touch /root/vibevoice/__init__.py",
-        "ln -s /root/modular /root/vibevoice/modular",
-        "ln -s /root/processor /root/vibevoice/processor",
-        "ln -s /root/voices /root/vibevoice/voices",
-        "ln -s /root/schedule /root/vibevoice/schedule"
-    )
     .env({"PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})  # fights fragmentation across waves
     .env({"VIBEVOICE_PROFILE": SCALING_PROFILE})  # so container logs name the profile they run under
     # Bake both checkpoints (~17 GB) plus tokenizers into the image at build
@@ -92,11 +117,10 @@ image = (
     # and any file the bake missed downloads instead of crash-looping the app.
     .env({"HF_HOME": "/root/hf_home"})
     .run_function(_bake_weights)
-    .add_local_dir("backend_modal/modular", remote_path="/root/modular")
-    .add_local_dir("backend_modal/processor", remote_path="/root/processor")
+    # Vendored model code: a real `vibevoice` package under /root (on sys.path)
+    .add_local_dir("third_party/vibevoice/vibevoice", remote_path="/root/vibevoice")
     .add_local_dir("backend_modal/voices", remote_path="/root/voices")
     .add_local_dir("text_examples", remote_path="/root/text_examples")
-    .add_local_dir("backend_modal/schedule", remote_path="/root/schedule")
 )
 
 app = modal.App(
@@ -136,24 +160,30 @@ class VibeVoiceModel:
     def load_models(self):
         """Snapshot phase: load both models to CPU. Captured once per deploy,
         restored on every later cold start. No CUDA here (no GPU attached)."""
-        self.model_paths = MODEL_PATHS
         self.device = "cuda"
         self.inference_steps = 5
         self.cache_dir = "/cache"
         self.max_cache_size_gb = 10  # Limit cache to 10GB
 
         # Project-specific imports are moved here to run inside the container
-        from modular.modeling_vibevoice_inference import VibeVoiceForConditionalGenerationInference
-        from processor.vibevoice_processor import VibeVoiceProcessor
+        from huggingface_hub import snapshot_download
+        from vibevoice.modular.modeling_vibevoice_inference import VibeVoiceForConditionalGenerationInference
+        from vibevoice.processor.vibevoice_processor import VibeVoiceProcessor
 
         snap_started = time.time()
-        print(f"SNAPSHOT_START profile={SCALING_PROFILE} at={datetime.utcnow().isoformat()}Z "
+        print(f"SNAPSHOT_START profile={SCALING_PROFILE} at={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')}Z "
               "— loading models to CPU for the memory snapshot...")
 
         self.models = {}
         self.processors = {}
         self.current_model_name = None
 
+        # name -> local snapshot path (local-only: the image bake already
+        # pulled these exact revisions, so no network here)
+        self.model_paths = {
+            name: snapshot_download(repo, revision=rev, local_files_only=True)
+            for name, (repo, rev) in MODEL_PATHS.items()
+        }
         for name, path in self.model_paths.items():
             print(f" - Loading {name} from {path} (baked into image)")
             proc = VibeVoiceProcessor.from_pretrained(path)
@@ -177,7 +207,7 @@ class VibeVoiceModel:
         """Restore phase: runs on every container start (after a snapshot restore,
         or right after load_models the one time the snapshot is created)."""
         self.boot_started = time.time()
-        print(f"CONTAINER_START profile={SCALING_PROFILE} at={datetime.utcnow().isoformat()}Z "
+        print(f"CONTAINER_START profile={SCALING_PROFILE} at={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')}Z "
               "— moving models to GPU...")
 
         # Set compiler flags for better performance
@@ -894,7 +924,7 @@ class VibeVoiceModel:
             container_age = time.time() - getattr(self, "ready_at", time.time())
             print(f"JOB_START cold={container_age < 120} container_age_s={container_age:.0f} "
                   f"job_n={self.jobs_served} model={model_name} words={len(script.split())} "
-                  f"at={datetime.utcnow().isoformat()}Z")
+                  f"at={datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')}Z")
             if model_name not in self.models:
                 raise ValueError(f"Unknown model: {model_name}")
 
