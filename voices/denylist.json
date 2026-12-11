@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "notes": "Speaker ids that must never be added or must be removed if already present. Add Unmute official hex ids (unmute:<hex>) or opaque ids (unmute: + sha256('unmute-stem:' + official_stem)[:12]) if a donor requests withdrawal (unmute@kyutai.org) or if a clip fails a quality/consent check. The adder also honors the Voice Library Aggregator's denylist.json when that catalog is used.",
+  "ids": []
+}

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "notes": "Tracks speakers already in the product library or blocked from future batches. consent_tier: a = cloning consented; b = commercial-data-OK only (legacy library voices included here so they are not fetched again); c = excluded; unknown = provenance not documented.",
+  "speakers": [
+    {
+      "library_name": "Josh",
+      "source": "author-own",
+      "speaker_id": "author:josh",
+      "consent_tier": "a",
+      "license": "original recording; author's own voice",
+      "status": "in_library"
+    },
+    {
+      "library_name": "Cylinder",
+      "source": "historical-pd",
+      "speaker_id": "historical:edison-gold-moulded-cylinder",
+      "consent_tier": "c",
+      "license": "pre-1923 public-domain recording",
+      "status": "in_library_legacy",
+      "notes": "Do not add more historical or public-figure orators."
+    },
+    {
+      "library_name": "Statesman",
+      "source": "historical-pd",
+      "speaker_id": "historical:nations-forum-americanism-1920",
+      "consent_tier": "c",
+      "license": "pre-1923 public-domain recording",
+      "status": "in_library_legacy",
+      "notes": "Likely a public-figure political address; do not expand this class."
+    },
+    {
+      "library_name": "Novella",
+      "source": "librivox",
+      "speaker_id": "librivox-work:pride-and-prejudice",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Eyre",
+      "source": "librivox",
+      "speaker_id": "librivox-work:jane-eyre",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Ishmael",
+      "source": "librivox",
+      "speaker_id": "librivox-work:moby-dick",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Traveller",
+      "source": "librivox",
+      "speaker_id": "librivox-work:the-time-machine",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Dublin",
+      "source": "librivox",
+      "speaker_id": "librivox-work:david-copperfield",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Badger",
+      "source": "librivox",
+      "speaker_id": "librivox-work:the-wind-in-the-willows",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Meadow",
+      "source": "librivox",
+      "speaker_id": "librivox-work:the-secret-garden",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Abbey",
+      "source": "librivox",
+      "speaker_id": "librivox-work:faces-and-places",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Avonlea",
+      "source": "librivox",
+      "speaker_id": "librivox-work:anne-of-green-gables",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Sunshine",
+      "source": "librivox",
+      "speaker_id": "librivox-work:pollyanna",
+      "consent_tier": "b",
+      "license": "LibriVox public-domain recording",
+      "status": "in_library_legacy"
+    },
+    {
+      "library_name": "Cherry",
+      "source": "original-preset",
+      "speaker_id": "original-preset:cherry",
+      "consent_tier": "unknown",
+      "license": "undocumented in repo",
+      "status": "in_library_review"
+    },
+    {
+      "library_name": "Chicago",
+      "source": "original-preset",
+      "speaker_id": "original-preset:chicago",
+      "consent_tier": "unknown",
+      "license": "undocumented in repo",
+      "status": "in_library_review"
+    },
+    {
+      "library_name": "Janus",
+      "source": "original-preset",
+      "speaker_id": "original-preset:janus",
+      "consent_tier": "unknown",
+      "license": "undocumented in repo",
+      "status": "in_library_review"
+    },
+    {
+      "library_name": "Starchild",
+      "source": "original-preset",
+      "speaker_id": "original-preset:starchild",
+      "consent_tier": "unknown",
+      "license": "undocumented in repo",
+      "status": "in_library_review"
+    },
+    {
+      "library_name": "Harbor",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:01c090f06631",
+      "upstream_id": "unmute:01c090f06631",
+      "source_url": "",
+      "content_sha256": "560caaa6193190b021811e1b0d9dcfddd1b96f7d3f75c71c098823531c305213",
+      "url_fingerprints": [
+        "urlsha256:006e9397aeb71be14c60e9cdc3b38094e0dec3b2aea7939f2e9d3e9dcf476cd6",
+        "urlsha256:8ff899372993e2913ea7629052b08ef8c72ed9e54dcd43b01ba298cf5e6c310c"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Yukon",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:4a53a73289af",
+      "upstream_id": "unmute:4a53a73289af",
+      "source_url": "",
+      "content_sha256": "0d01dd35ef85723df5837b8a8f8fd5c1819c6e7437f8e927df45781ef771ef41",
+      "url_fingerprints": [
+        "urlsha256:896133724e5f75a32798e3bece565a8caf2ff5f955685c54265288d8e775ad88",
+        "urlsha256:90d2f9cd86d294fa6516ec8cc1a02bc6a61dc9b74ee7d77ff0d3c3fcbd54636f"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Fen",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:d05069fe3b00",
+      "upstream_id": "unmute:d05069fe3b00",
+      "source_url": "",
+      "content_sha256": "545d9d99aa1c17bb5767bda299c27081126c7f75c6ae7f286476a558578863b9",
+      "url_fingerprints": [
+        "urlsha256:0d19c7735a1b606fb37f21ad53ee1b4136acb85622050d1bd2a30a188d3a4314",
+        "urlsha256:b2ca3f0968ab222761c8d77dc97b018f7d18b8328a02c78b197112845704e736"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Prairie",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:e553fa83a6fb",
+      "upstream_id": "unmute:e553fa83a6fb",
+      "source_url": "",
+      "content_sha256": "ed304c648c9e3d22fde5b34019b8ed21e29a93a92048172aa98e9d65ed941ab4",
+      "url_fingerprints": [
+        "urlsha256:7219cbb696a3bf2f0226d4379df2b05f19d3b63b4d3fb32d3d123c54b8df4044",
+        "urlsha256:bb8c017752a0c0384d78ddeef6ca396bcc81026879cad30b67b87a220fbc6340"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Cedar",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:9a66",
+      "upstream_id": "unmute:9a66",
+      "source_url": "https://huggingface.co/kyutai/tts-voices/blob/main/voice-donations/9a66.wav",
+      "content_sha256": "f9d4ff518d30739504705cd7fba610972811a427e8ad5bf9068318647d887205",
+      "url_fingerprints": [
+        "urlsha256:222e3a1ac7de20bd9a12b21b89b42e82550138c5a01e1214410b884d4ad181fd",
+        "urlsha256:8790aae655af6cbec76ba53081fd7b9d7260e5f7cd267076b3798851a147049d"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Quill",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:6484be7e9e32",
+      "upstream_id": "unmute:6484be7e9e32",
+      "source_url": "",
+      "content_sha256": "16a8eb3bfbdbe9cbb79a58ea003e21b55e4c7bd603d18a208bf5aab42c090446",
+      "url_fingerprints": [
+        "urlsha256:622bbabe515ae30f178fb03e317faef166b23b16a875a90a7bf7b7c669b3fb91",
+        "urlsha256:a2c1695a47f052644022ff8d69255615388b4848eeef770ebbedb0b7e0a45e72"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Solstice",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:c2eb7783b731",
+      "upstream_id": "unmute:c2eb7783b731",
+      "source_url": "",
+      "content_sha256": "340c999523fde9f0d9af7498de92d414034addaef654f371b816f7aa41f598b0",
+      "url_fingerprints": [
+        "urlsha256:280cafc5808d88d8a202b3934d9043c30eac282138cd4103bf06970db5d8056f",
+        "urlsha256:8af43be392a0e703e30ad4bb7da18105eb679f441a84fb3aa6293688fd85a5d0"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    },
+    {
+      "library_name": "Beacon",
+      "source": "unmute-donations",
+      "speaker_id": "unmute:84ceef5b0773",
+      "upstream_id": "unmute:84ceef5b0773",
+      "source_url": "",
+      "content_sha256": "3ab096263414515c092d3f88d43020e46ff76d66520c5970d3c3986e4e365793",
+      "url_fingerprints": [
+        "urlsha256:4e1f590abc0890bf9459ed1ed6e737a0fb3a478c9c417cc620babbbab51dd66c",
+        "urlsha256:79490314a08f113470415ccf36a75759f12408a010af9c9ee5f14eb2ef273189"
+      ],
+      "consent_tier": "a",
+      "license": "CC0 1.0",
+      "status": "prepared"
+    }
+  ]
+}

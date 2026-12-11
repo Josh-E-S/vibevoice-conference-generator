@@ -36,7 +36,7 @@ _A 3-speaker example — Wizard, Orc, and Mom — generated from a single senten
 - **Gender-aware casting** — characters get a matching voice automatically, with one-click override
 
 **Voices**
-- **17 preset voices** — twelve public-domain voices (pre-1923 recordings and LibriVox readers) plus five originals, including the author's own narration voice as the default Speaker 1, each with a preview clip
+- **25 preset voices** — twelve public-domain voices (pre-1923 recordings and LibriVox readers), five originals including the author's own narration voice as the default Speaker 1, and eight consented Unmute Voice Donation presets, each with a preview clip
 - **Clone a voice** — record in the browser or upload a clip; the first 30 seconds become the reference. Clones are kept in your browser (IndexedDB) and never stored server-side
 - **Two model sizes** — VibeVoice-1.5B (Fast) and VibeVoice-7B (Best)
 - **Expressiveness** control (classifier-free guidance scale)
@@ -129,8 +129,16 @@ VibeVoice is Microsoft's open-source long-form, multi-speaker TTS model. It uses
 | Chicago | M | Deep, Narrator | Original preset |
 | Janus | M | Bright, Conversational | Original preset |
 | Starchild | F | Airy, Dreamy | Original preset |
+| Harbor | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
+| Yukon | M | Bright | Kyutai Unmute Voice Donation (CC0) |
+| Fen | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
+| Prairie | F | Bright, Youthful, Brisk | Kyutai Unmute Voice Donation (CC0) |
+| Cedar | F | Bright | Kyutai Unmute Voice Donation (CC0) |
+| Quill | M | Clear | Kyutai Unmute Voice Donation (CC0) |
+| Solstice | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
+| Beacon | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
 
-Preview clips live in `public/voices/`; the 60-second reference WAVs the backend conditions on live in `backend_modal/voices/`, where they are private and untracked (see its README).
+Preview clips live in `public/voices/` (Git LFS). The 60-second reference WAVs the existing presets are conditioned on live in `backend_modal/voices/`, where they are private and untracked (see its README). New consented Unmute presets use short 8–10 s 24 kHz mono references in tracked `voices/references/` (also Git LFS); copy those WAVs into `backend_modal/voices/` before a Modal deploy so `modal_runner.py`'s `add_local_dir` picks them up. Attribution and consent notes for the new voices are in `voices/VOICES.md`.
 
 ---
 
