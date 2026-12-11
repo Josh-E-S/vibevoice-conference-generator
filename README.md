@@ -87,7 +87,7 @@ The lightweight FastAPI frontend (this repo, hosted as a Docker Space) is separa
 ```
 
 - **Frontend** (`app.py` + `static/`): script generation via the HF Inference API, script parsing, an SSE endpoint that relays progress and streamed chunk audio from Modal, post-processing (tone shelves, loudness normalization, spectral denoise, time-stretch), MP3 encoding, and byte-range serving of finished takes. Takes live in memory for 15 minutes; audio ids are random, and "Recover last take" only offers a visitor their own most recent render (keyed by a random per-browser id, or the IP as a fallback).
-- **Backend** (`backend_modal/modal_runner.py`): a Modal class that loads both models at container start and exposes `generate_podcast` as a streaming generator. Deployed separately. The VibeVoice model code and reference voice WAVs alongside it are gitignored.
+- **Backend** (`backend_modal/modal_runner.py`): a Modal class that loads both models at container start and exposes `generate_podcast` as a streaming generator. Deployed separately on a Python 3.12 Modal image. The VibeVoice model code is vendored in `third_party/vibevoice/` (MIT; provenance in its README), and Hugging Face model/tokenizer revisions are pinned in `modal_runner.py`. The reference voice WAVs stay private and untracked (see `backend_modal/voices/README.md`).
 - **Scaling profiles**: the backend deploys with `VIBEVOICE_PROFILE=launch` (one container always warm, one buffer under load) or `tail` (scale to zero). Both cap at 4 concurrent GPUs; extra requests queue. The model weights are baked into the image and the loaded process is memory-snapshotted, so a cold container in `tail` mode restores the snapshot and copies weights to the GPU instead of re-downloading ~17 GB from the Hub (which was most of the old ~3 minute cold start). Measured 2026-09-12: 29 s from request to a ready GPU. The UI still warns when the GPU is cold.
 - **Responsible-use gate**: Generate stays locked until the visitor accepts the responsible-use terms shown above it (no impersonation without consent, no deception, harassment, defamation, or illegal content, rights to any uploaded voice, disclosure that the audio is synthetic). The server refuses renders without it and writes one JSON line per acceptance to `data/consent_log.jsonl` (time, IP, user agent, voices used, script hash — never the script) and to the Space logs as `CONSENT {...}`.
 - **Limits** (public demo): scripts up to 7,000 words (~45 min), 3 generations per hour per IP, 60 per day across all visitors, 4 in flight globally. The backend has no length ceiling; the multi-hour records were rendered by calling it directly.
@@ -138,7 +138,7 @@ VibeVoice is Microsoft's open-source long-form, multi-speaker TTS model. It uses
 | Solstice | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
 | Beacon | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
 
-Preview clips live in `public/voices/` (Git LFS). Existing presets still use 60-second reference WAVs under the gitignored `backend_modal/voices/`. New consented Unmute presets use short 8–10 s 24 kHz mono references in tracked `voices/references/` (also Git LFS); copy those WAVs into `backend_modal/voices/` before a Modal deploy so `modal_runner.py`'s `add_local_dir` picks them up. Attribution and consent notes for the new voices are in `voices/VOICES.md`.
+Preview clips live in `public/voices/` (Git LFS). The 60-second reference WAVs the existing presets are conditioned on live in `backend_modal/voices/`, where they are private and untracked (see its README). New consented Unmute presets use short 8–10 s 24 kHz mono references in tracked `voices/references/` (also Git LFS); copy those WAVs into `backend_modal/voices/` before a Modal deploy so `modal_runner.py`'s `add_local_dir` picks them up. Attribution and consent notes for the new voices are in `voices/VOICES.md`.
 
 ---
 
@@ -152,7 +152,7 @@ pip install -r requirements.txt
 # Hugging Face token for the script-writing LLM (Inference API access)
 export HF_TOKEN=your_hf_token_here
 
-# Deploy the GPU backend separately (needs the gitignored model code + voices under backend_modal/)
+# Deploy the GPU backend separately (model code is vendored in third_party/vibevoice/; the private reference voices must be placed in backend_modal/voices/ first, see its README)
 # VIBEVOICE_PROFILE=tail modal deploy backend_modal/modal_runner.py
 
 python app.py          # http://localhost:7860
@@ -181,9 +181,10 @@ Required env:
 ├── public/
 │   ├── images/            # Banner, architecture diagram, benchmark chart
 │   └── voices/            # Voice preview clips
+├── third_party/vibevoice/ # Vendored VibeVoice model code (MIT)
 ├── text_examples/         # Example scripts (1–4 speakers)
 ├── tests/                 # Script-parser tests + example prompts
-└── backend_modal/         # Modal runner (tracked); VibeVoice model code + reference voices (gitignored)
+└── backend_modal/         # Modal runner (tracked); reference voices (private, untracked)
 ```
 
 ---
@@ -196,3 +197,10 @@ Required env:
 - **[FastAPI](https://fastapi.tiangolo.com)** + **[Hugging Face Spaces](https://huggingface.co/spaces)** (Docker SDK) — frontend hosting
 - **[wavesurfer.js](https://wavesurfer.xyz)** — waveform player
 - Public-domain voices via [LibriVox](https://librivox.org) and pre-1923 archival recordings
+
+---
+
+## License and security
+
+- **License:** MIT, see [LICENSE](LICENSE); third-party attributions are in [NOTICE](NOTICE).
+- **Security:** see [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
