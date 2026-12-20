@@ -11,6 +11,7 @@ import threading
 import time
 import traceback
 import uuid
+from urllib.parse import quote
 from collections import defaultdict, deque
 from pathlib import Path
 from datetime import datetime, timezone
@@ -66,6 +67,21 @@ VOICE_INFO = {
     "Quill": {"gender": "M", "tags": ["Clear"], "color": "#B86A3D"},
     "Solstice": {"gender": "M", "tags": ["Bright", "Older"], "color": "#6A6FA8"},
     "Beacon": {"gender": "F", "tags": ["Bright", "Brisk"], "color": "#9A7A3C"},
+
+    # Consented Unmute Voice Donation / vetted library presets.
+    # CC0 or per-voice license; donors agreed to public TTS use.
+    "Thorsten": {"gender": "M", "tags": ["German", "Neutral", "Read"], "color": "#3F7A6A"},
+    "Jenny (Dioco)": {"gender": "F", "tags": ["English", "Irish", "Narration"], "color": "#A85B5B"},
+    "Marlow": {"gender": "M", "tags": ["English", "Character", "Announcer"], "color": "#5C6E8A"},
+    "Keel": {"gender": "M", "tags": ["English", "Character", "Casual"], "color": "#7A8B3E"},
+    "Thistle": {"gender": "M", "tags": ["English", "Character", "Merchant"], "color": "#8C4E5C"},
+    "Ember": {"gender": "M", "tags": ["English", "Read", "Warm"], "color": "#4E6F9A"},
+    "Sierra": {"gender": "M", "tags": ["Spanish", "Read", "Low"], "color": "#A07040"},
+    "Cove": {"gender": "M", "tags": ["English", "Deep", "Brisk"], "color": "#5A8A7A"},
+    "Wren": {"gender": "M", "tags": ["French", "Read", "Brisk"], "color": "#5A6B7C"},
+    "Flint": {"gender": "M", "tags": ["English", "Deep", "Husky"], "color": "#6B5A7C"},
+    "Lotus": {"gender": "F", "tags": ["English", "Clear", "Bright"], "color": "#7C5A6B"},
+    "Bramble": {"gender": "M", "tags": ["English", "Balanced", "Brisk"], "color": "#5A7C6B"},
 }
 VOICE_GENDERS = {name: info["gender"] for name, info in VOICE_INFO.items()}
 AVAILABLE_VOICES = list(VOICE_GENDERS.keys())
@@ -833,9 +849,9 @@ async def api_voices() -> list[dict]:
             # Older previews are MP3; new ones are AAC (no MP3 encoder in the
             # prep pipeline). Serve whichever exists.
             "preview_url": (
-                f"/public/voices/{name}.mp3"
+                f"/public/voices/{quote(name)}.mp3"
                 if (ROOT / "public" / "voices" / f"{name}.mp3").exists()
-                else f"/public/voices/{name}.m4a"
+                else f"/public/voices/{quote(name)}.m4a"
             ),
         }
         for name, info in VOICE_INFO.items()

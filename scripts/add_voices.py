@@ -49,7 +49,9 @@ LANG_MIN_CONF = 0.75
 # Never use a donor's real name, a celebrity, or a required-name voice (Jenny)
 # except when the license demands it.
 NAME_POOL = [
-    "Harbor", "Yukon", "Piedmont", "Fen", "Prairie", "Linden", "Cedar",
+    # Piedmont and Linden were retired in batch 1 (quality replacements) and
+    # stay reserved so a later batch does not reuse them for a different voice.
+    "Harbor", "Yukon", "Fen", "Prairie", "Cedar",
     "Quill", "Solstice", "Beacon", "Marlow", "Keel", "Thistle", "Ember",
     "Sierra", "Cove", "Wren", "Flint", "Lotus", "Bramble", "Mirth",
     "Nimbus", "Pebble", "Sable", "Vesper", "Willow", "Alder", "Briar",
@@ -67,6 +69,24 @@ COLOR_POOL = [
 TIER_A = "a"
 TIER_B = "b"
 TIER_C = "c"
+
+# License- or source-required preset names for aggregator ids.
+REQUIRED_LIBRARY_NAMES = {
+    "dioco-irish-en-0001": "Jenny (Dioco)",
+    "de-donor-0001": "Thorsten",
+}
+
+UNMUTE_DONATION_ATTRIBUTION = "Unmute Voice Donation Project (https://unmute.sh/voice-donation)"
+
+
+def _default_library_attribution(raw_id: str, meta: dict) -> str:
+    """Attribution when the catalog leaves it null. Never includes donor identity."""
+    if raw_id.startswith("kyutai-donor-"):
+        return UNMUTE_DONATION_ATTRIBUTION
+    if raw_id == "de-donor-0001":
+        return "Thorsten (Thorsten-Voice dataset, CC0 1.0)"
+    return ""
+
 
 SOURCES = {
     "voice-library": {
@@ -480,8 +500,12 @@ def list_unmute_from_cache(cache_dir: Path) -> list[dict]:
     return out
 
 
-def _iter_library_ids(catalog: dict, root: Path) -> list[str]:
-    voices = catalog.get("voices", catalog.get("ids"))
+def _iter_library_ids(catalog: dict | list, root: Path) -> list[str]:
+    # The aggregator catalog.json is a top-level list of voice objects.
+    if isinstance(catalog, list):
+        voices = catalog
+    else:
+        voices = catalog.get("voices", catalog.get("ids"))
     if voices is None:
         voices_dir = root / "voices"
         if not voices_dir.is_dir():
@@ -504,7 +528,11 @@ def load_library_denylist(root: Path) -> set[str]:
     data = load_json(root / "denylist.json", {"ids": []})
     if isinstance(data, list):
         data = {"ids": data}
-    return denylist_ids(data)
+    ids = denylist_ids(data)
+    for key in ("withdrawn_ids", "withdrawn_source_refs"):
+        for item in data.get(key, []) or []:
+            ids.add(str(item))
+    return ids
 
 
 def list_voice_library(root: Path) -> list[dict]:
@@ -512,6 +540,14 @@ def list_voice_library(root: Path) -> list[dict]:
     root = Path(root)
     catalog = load_json(root / "catalog.json", {})
     lib_deny = load_library_denylist(root)
+    catalog_by_id: dict[str, dict] = {}
+    catalog_items = catalog if isinstance(catalog, list) else (
+        catalog.get("voices", catalog.get("ids")) if isinstance(catalog, dict) else None
+    )
+    if isinstance(catalog_items, list):
+        for item in catalog_items:
+            if isinstance(item, dict) and item.get("id"):
+                catalog_by_id[str(item["id"])] = item
     rows = []
     for raw_id in _iter_library_ids(catalog, root):
         voice_dir = root / "voices" / raw_id
@@ -520,21 +556,27 @@ def list_voice_library(root: Path) -> list[dict]:
         if not meta_path.exists() or not wav_path.exists():
             continue
         meta = load_json(meta_path, {})
-        status = (meta.get("status") or "").lower()
-        usage = (meta.get("usage") or "").lower()
+        cat = catalog_by_id.get(raw_id) or {}
+        status = (meta.get("status") or cat.get("status") or "").lower()
+        usage = (meta.get("usage") or cat.get("usage") or "").lower()
         if status != "cleared" or usage != "one_to_one":
             continue
+        # If the catalog itself marks the entry, both sides must agree.
+        if cat:
+            cat_status = (cat.get("status") or status).lower()
+            cat_usage = (cat.get("usage") or usage).lower()
+            if cat_status != "cleared" or cat_usage != "one_to_one":
+                continue
         traits = meta.get("traits") or {}
-        gender = traits.get("gender_presentation") or traits.get("gender") or "unknown"
-        if gender not in {"M", "F"}:
-            gender = "unknown"
+        gender_raw = str(traits.get("gender_presentation") or traits.get("gender") or "unknown").strip().lower()
+        gender = {"m": "M", "masculine": "M", "male": "M", "f": "F", "feminine": "F", "female": "F"}.get(gender_raw, "unknown")
         row = {
             "source": "voice-library",
             "raw_id": raw_id,
             "speaker_id": speaker_id_for("voice-library", raw_id),
             "path": wav_path,
             "license": meta.get("license") or "",
-            "attribution": meta.get("attribution") or "",
+            "attribution": meta.get("attribution") or cat.get("attribution") or _default_library_attribution(raw_id, meta),
             "source_url": meta.get("source_url") or "",
             "upstream_id": meta.get("upstream_id") or "",
             "gender": gender,
@@ -546,8 +588,10 @@ def list_voice_library(root: Path) -> list[dict]:
             "pace": traits.get("pace") or "unspecified",
             "energy": traits.get("energy") or "unspecified",
             "style_tags": list(traits.get("style_tags") or []),
-            "language": traits.get("language") or "",
-            "required_name": meta.get("required_name"),
+            "language": traits.get("language") or cat.get("language") or "",
+            "required_name": meta.get("required_name") or REQUIRED_LIBRARY_NAMES.get(raw_id),
+            "content_sha256": meta.get("content_sha256") or cat.get("content_sha256") or "",
+            "display_name": meta.get("display_name") or cat.get("display_name") or "",
             "library_denylist_hit": False,
         }
         if already_imported(row, {"speakers": []}, extra_denied=lib_deny) or (
@@ -869,6 +913,73 @@ def prepare_reference_and_preview(
     }
 
 
+
+def gate_library_candidates(
+    rows: list[dict],
+    *,
+    english_only: bool = True,
+    use_dnsmos: bool = True,
+) -> tuple[list[dict], dict]:
+    """Apply the strict quality gate to vetted library clips.
+
+    Does not change thresholds. Language is the catalog language code.
+    """
+    from voice_analyze import analyze_clip, quality_gate_reasons
+
+    kept = []
+    stats = {
+        "english": 0,
+        "non_english": 0,
+        "low_quality": 0,
+        "quality_gate": 0,
+        "rejected": [],
+    }
+    for row in rows:
+        lang = (row.get("language") or "").strip().lower()
+        traits = analyze_clip(
+            Path(row["path"]),
+            use_whisper=False,
+            use_accent=False,
+            use_dnsmos=use_dnsmos,
+        )
+        reasons = quality_gate_reasons(
+            traits,
+            require_dnsmos=use_dnsmos,
+            strict=use_dnsmos,
+        )
+        metrics = {
+            "id": row.get("raw_id"),
+            "language": lang,
+            "reasons": reasons,
+            "bandwidth_hz": traits.get("bandwidth_hz"),
+            "source_lufs": traits.get("source_lufs"),
+            "would_pump": traits.get("would_pump"),
+            "dnsmos": traits.get("dnsmos"),
+            "quality": traits.get("quality"),
+        }
+        if reasons:
+            stats["quality_gate"] += 1
+            stats["low_quality"] += 1
+            stats["rejected"].append(metrics)
+            print(
+                f"skip {row.get('raw_id')}: quality gate {','.join(reasons)} "
+                f"metrics={json.dumps(metrics, sort_keys=True)}",
+                file=sys.stderr,
+            )
+            continue
+        if english_only and lang not in {"en", "english"}:
+            stats["non_english"] += 1
+            print(f"skip {row.get('raw_id')}: language {lang or 'unknown'} (English-only default)", file=sys.stderr)
+            continue
+        if lang in {"en", "english"}:
+            stats["english"] += 1
+        else:
+            stats["non_english"] += 1
+        row["quality_metrics"] = metrics
+        kept.append(row)
+    return kept, stats
+
+
 def pick_diverse_preferring(
     candidates: list[dict],
     count: int,
@@ -1158,7 +1269,16 @@ def main(argv: list[str] | None = None) -> int:
         rows = list_voice_library(args.library_root)
         # Library voices are pre-vetted; still honor our used/denylist and duration.
         available = filter_available(rows, used_for_filter, denied, args.min_seconds)
-        stats = {"english": len(available), "total": len(rows), "from": "voice-library"}
+        # Same strict audio gate as unmute-donations. Language comes from the
+        # vetted catalog metadata, not Whisper. Default stays English-only;
+        # --all-languages keeps cleared non-English library voices.
+        available, stats = gate_library_candidates(
+            available,
+            english_only=args.english_only,
+            use_dnsmos=not args.no_dnsmos,
+        )
+        stats["total"] = len(rows)
+        stats["from"] = "voice-library"
     elif source == "unmute-donations":
         if not args.cache_dir:
             print(

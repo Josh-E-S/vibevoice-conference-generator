@@ -505,3 +505,25 @@ def test_check_voice_levels_warns_legacy_fails_new(tmp_path: Path):
     assert report2["ok"] is False
     statuses = {r["name"]: r["status"] for r in report2["results"]}
     assert statuses["Piedmont"] == "fail"
+
+
+def test_voice_library_accepts_top_level_catalog_list(tmp_path: Path):
+    root = _library_fixture(tmp_path / "voice-library")
+    catalog = json.loads((root / "catalog.json").read_text())
+    (root / "catalog.json").write_text(json.dumps(catalog["voices"]) + "\n")
+    ids = {r["raw_id"] for r in av.list_voice_library(root)}
+    assert "ok_en" in ids
+    assert "not_cleared" not in ids
+    assert "training_only" not in ids
+
+
+def test_voice_library_carries_content_sha_for_overlap(tmp_path: Path):
+    root = _library_fixture(tmp_path / "voice-library")
+    meta_path = root / "voices" / "ok_en" / "meta.json"
+    meta = json.loads(meta_path.read_text())
+    meta["content_sha256"] = "abc123"
+    meta_path.write_text(json.dumps(meta))
+    rows = {r["raw_id"]: r for r in av.list_voice_library(root)}
+    assert rows["ok_en"]["content_sha256"] == "abc123"
+    used = {"speakers": [{"library_name": "Harbor", "speaker_id": "unmute:ffff", "content_sha256": "abc123"}]}
+    assert av.already_imported(rows["ok_en"], used)
