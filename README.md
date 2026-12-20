@@ -36,7 +36,7 @@ _A 3-speaker example — Wizard, Orc, and Mom — generated from a single senten
 - **Gender-aware casting** — characters get a matching voice automatically, with one-click override
 
 **Voices**
-- **25 preset voices** — twelve public-domain voices (pre-1923 recordings and LibriVox readers), five originals including the author's own narration voice as the default Speaker 1, and eight consented Unmute Voice Donation presets, each with a preview clip
+- **37 preset voices** — twelve public-domain voices (pre-1923 recordings and LibriVox readers), five originals including the author's own narration voice as the default Speaker 1, eight consented Unmute Voice Donation presets from batch 1, and twelve vetted library voices from batch 2 (including three non-English presets: Thorsten in German, Sierra in Spanish, and Wren in French), each with a preview clip
 - **Clone a voice** — record in the browser or upload a clip; the first 30 seconds become the reference. Clones are kept in your browser (IndexedDB) and never stored server-side
 - **Two model sizes** — VibeVoice-1.5B (Fast) and VibeVoice-7B (Best)
 - **Expressiveness** control (classifier-free guidance scale)
@@ -137,6 +137,18 @@ VibeVoice is Microsoft's open-source long-form, multi-speaker TTS model. It uses
 | Quill | M | Clear | Kyutai Unmute Voice Donation (CC0) |
 | Solstice | M | Bright, Older | Kyutai Unmute Voice Donation (CC0) |
 | Beacon | F | Bright, Brisk | Kyutai Unmute Voice Donation (CC0) |
+| Thorsten | M | German, Neutral, Read | Thorsten-Voice dataset (CC0 1.0) — language: German (`de`) |
+| Jenny (Dioco) | F | English, Irish, Narration | Jenny (Dioco) — attribution required; language: English (`en`) |
+| Marlow | M | English, Character, Announcer | Alba MacKenna, CC BY 4.0 via kyutai/tts-voices — language: English (`en`) |
+| Keel | M | English, Character, Casual | Alba MacKenna, CC BY 4.0 via kyutai/tts-voices — language: English (`en`) |
+| Thistle | M | English, Character, Merchant | Alba MacKenna, CC BY 4.0 via kyutai/tts-voices — language: English (`en`) |
+| Ember | M | English, Read, Warm | Kyutai Unmute Voice Donation (CC0) — language: English (`en`) |
+| Sierra | M | Spanish, Read, Low | Kyutai Unmute Voice Donation (CC0) — language: Spanish (`es`) |
+| Cove | M | English, Deep, Brisk | Kyutai Unmute Voice Donation (CC0) — language: English (`en`) |
+| Wren | M | French, Read, Brisk | Kyutai Unmute Voice Donation (CC0) — language: French (`fr`) |
+| Flint | M | English, Deep, Husky | Kyutai Unmute Voice Donation (CC0) — language: English (`en`) |
+| Lotus | F | English, Clear, Bright | Kyutai Unmute Voice Donation (CC0) — language: English (`en`) |
+| Bramble | M | English, Balanced, Brisk | Kyutai Unmute Voice Donation (CC0) — language: English (`en`) |
 
 Preview clips live in `public/voices/` (Git LFS). The 60-second reference WAVs the existing presets are conditioned on live in `backend_modal/voices/`, where they are private and untracked (see its README). New consented Unmute presets use short 8–10 s 24 kHz mono references in tracked `voices/references/` (also Git LFS); copy those WAVs into `backend_modal/voices/` before a Modal deploy so `modal_runner.py`'s `add_local_dir` picks them up. Attribution and consent notes for the new voices are in `voices/VOICES.md`.
 
